@@ -86,7 +86,7 @@ YULIAN/
 ---
 
 ## 👥 Autores y Créditos
-- **Autores:** Yulian & Equipo de Trabajo
-- **Materia:** Electiva I – Diseño Sistema de Información
-- **Institución:** Universidad / Institución de Educación Superior
-- **Año:** 2026
+- **Autores:** Yulian Geormani Mosquera Cetre
+- **Materia:** Ingenieria de Software 
+- **Institución:** IUDIGITAL
+- **Año:** 29/11/2026
