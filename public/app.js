@@ -55,7 +55,8 @@ const app = {
       celdas: 'Distribución y Mapa de Celdas (Iteración 2)',
       novedades: 'Bitácora de Novedades e Inspección',
       mensualidades: 'Control de Mensualidades y Abonados',
-      usuarios: 'Gestión y Control de Usuarios (Iteración 2)'
+      usuarios: 'Gestión y Control de Usuarios (Iteración 2)',
+      pagos: 'Gestión de Pagos, Facturación y Caja (Iteración 3)'
     };
     document.getElementById('current-section-title').textContent = titles[tabId] || 'Autos Colombia';
 
@@ -70,6 +71,8 @@ const app = {
       this.cargarMensualidades();
     } else if (tabId === 'usuarios') {
       this.cargarUsuarios();
+    } else if (tabId === 'pagos') {
+      this.cargarModuloPagos();
     }
   },
 
@@ -488,6 +491,10 @@ const app = {
       this.currentLiquidacion = null;
 
       this.refreshAll();
+
+      if (data.numeroRecibo) {
+        this.abrirModalFacturaPago(data.numeroRecibo);
+      }
     } catch (err) {
       alert('Error de conexión al confirmar salida');
     }
@@ -888,6 +895,271 @@ const app = {
       }
     } catch (err) {
       alert('Error de conexión al reasignar celda');
+    }
+  },
+
+  // ====================================================================
+  // ITERACIÓN 3: GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA
+  // ====================================================================
+  async cargarModuloPagos() {
+    try {
+      // 1. Cargar resumen de caja y cierres
+      const resCaja = await fetch('/api/pagos/cierre-caja');
+      const dataCaja = await resCaja.json();
+      if (dataCaja.success) {
+        const fmt = val => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val || 0);
+        document.getElementById('caja-efectivo').textContent = fmt(dataCaja.resumen.total_efectivo);
+        document.getElementById('caja-tarjeta').textContent = fmt(dataCaja.resumen.total_tarjeta);
+        document.getElementById('caja-transferencia').textContent = fmt(dataCaja.resumen.total_transferencia);
+        document.getElementById('caja-total-general').textContent = fmt(dataCaja.resumen.total_general);
+        document.getElementById('caja-transacciones-badge').textContent = `${dataCaja.resumen.cantidad_transacciones} transacciones`;
+
+        // Renderizar cierres
+        const tbodyCierres = document.getElementById('tbody-cierres');
+        if (tbodyCierres) {
+          if (!dataCaja.cierres || dataCaja.cierres.length === 0) {
+            tbodyCierres.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 18px; color: var(--text-muted);">No hay cierres registrados aún.</td></tr>`;
+          } else {
+            tbodyCierres.innerHTML = dataCaja.cierres.map(c => `
+              <tr>
+                <td><strong style="color: var(--secondary);">${c.codigo_cierre}</strong></td>
+                <td>${c.fecha_cierre || c.fecha_inicio}</td>
+                <td>${fmt(c.total_efectivo)}</td>
+                <td>${fmt(c.total_tarjeta)}</td>
+                <td>${fmt(c.total_transferencia)}</td>
+                <td><strong style="color: #4ade80;">${fmt(c.total_general)}</strong></td>
+                <td>${c.cantidad_transacciones}</td>
+                <td>${c.cajero_nombre}</td>
+                <td><small style="color: var(--text-muted);">${c.observaciones || 'Sin notas'}</small></td>
+              </tr>
+            `).join('');
+          }
+        }
+      }
+
+      // 2. Cargar historial de pagos
+      const resPagos = await fetch('/api/pagos?limit=50');
+      const dataPagos = await resPagos.json();
+      if (dataPagos.success) {
+        this.renderTablaPagos(dataPagos.data);
+      }
+    } catch (err) {
+      console.error('Error al cargar módulo de pagos:', err);
+    }
+  },
+
+  renderTablaPagos(lista) {
+    const tbody = document.getElementById('tbody-pagos');
+    if (!tbody) return;
+
+    if (!lista || lista.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" class="text-center" style="padding: 24px; color: var(--text-muted);">No hay transacciones registradas.</td></tr>`;
+      return;
+    }
+
+    const fmt = val => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val || 0);
+
+    tbody.innerHTML = lista.map(p => `
+      <tr>
+        <td><strong style="color: var(--primary); font-family: monospace;">${p.numero_recibo}</strong></td>
+        <td><small>${p.fecha_hora}</small></td>
+        <td>
+          <span class="badge ${p.tipo_pago === 'MENSUALIDAD' ? 'badge-activa' : 'badge-horas'}">
+            ${p.tipo_pago === 'MENSUALIDAD' ? '📅 MENSUALIDAD' : '🚗 ESTADÍA'}
+          </span>
+        </td>
+        <td>
+          ${p.placa ? `<span class="celda-placa-badge">${p.placa}</span>` : ''}
+          ${p.ticket_codigo ? `<br><small style="color: var(--text-muted);">${p.ticket_codigo}</small>` : ''}
+          ${p.titular_mensualidad ? `<br><small style="color: var(--text-muted);">${p.titular_mensualidad}</small>` : ''}
+        </td>
+        <td>
+          <span class="badge ${p.metodo_pago === 'EFECTIVO' ? 'badge-activa' : (p.metodo_pago.includes('TARJETA') ? 'badge-horas' : 'badge-media')}">
+            ${p.metodo_pago === 'EFECTIVO' ? '💵 EFECTIVO' : (p.metodo_pago.includes('TARJETA') ? '💳 TARJETA' : '📱 TRANSFERENCIA')}
+          </span>
+        </td>
+        <td>${fmt(p.subtotal)}</td>
+        <td>${fmt(p.iva)}</td>
+        <td><strong style="color: #4ade80; font-size: 1.05rem;">${fmt(p.total)}</strong></td>
+        <td><small>${p.cajero_nombre || 'Cajero'}</small></td>
+        <td>
+          <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="app.abrirModalFacturaPago('${p.numero_recibo}')">
+            🧾 Ver Factura
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  },
+
+  filtrarPagos(query) {
+    const q = query.toLowerCase().trim();
+    const rows = document.querySelectorAll('#tbody-pagos tr');
+    rows.forEach(r => {
+      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  },
+
+  async abrirModalFacturaPago(reciboOrId) {
+    try {
+      const res = await fetch(`/api/pagos/factura?recibo=${encodeURIComponent(reciboOrId)}`);
+      const data = await res.json();
+      if (!data.success) {
+        alert('Error: ' + data.error);
+        return;
+      }
+
+      const p = data.data;
+      const fmt = val => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val || 0);
+
+      document.getElementById('fac-numero').textContent = p.numero_recibo;
+      document.getElementById('fac-fecha').textContent = p.fecha_hora;
+      document.getElementById('fac-concepto').textContent = p.tipo_pago === 'MENSUALIDAD' ? 'ABONO / RENOVACIÓN MENSUALIDAD' : 'SERVICIO ESTADÍA POR HORAS';
+      
+      const rowPlaca = document.getElementById('fac-row-placa');
+      if (p.placa) {
+        rowPlaca.style.display = 'flex';
+        document.getElementById('fac-placa').textContent = p.placa;
+      } else {
+        rowPlaca.style.display = 'none';
+      }
+
+      const rowTicket = document.getElementById('fac-row-ticket');
+      if (p.ticket_codigo) {
+        rowTicket.style.display = 'flex';
+        document.getElementById('fac-ticket').textContent = p.ticket_codigo;
+      } else {
+        rowTicket.style.display = 'none';
+      }
+
+      const rowTiempo = document.getElementById('fac-row-tiempo');
+      if (p.total_minutos) {
+        rowTiempo.style.display = 'flex';
+        document.getElementById('fac-tiempo').textContent = `${p.total_minutos} min (~${Math.ceil(p.total_minutos/60)} hr)`;
+      } else {
+        rowTiempo.style.display = 'none';
+      }
+
+      document.getElementById('fac-metodo').textContent = p.metodo_pago;
+      document.getElementById('fac-cajero').textContent = p.cajero_nombre;
+      document.getElementById('fac-subtotal').textContent = fmt(p.subtotal);
+      document.getElementById('fac-iva').textContent = fmt(p.iva);
+      document.getElementById('fac-total').textContent = fmt(p.total);
+      document.getElementById('fac-recibido').textContent = fmt(p.monto_recibido || p.total);
+      document.getElementById('fac-cambio').textContent = fmt(p.cambio_devuelto || 0);
+
+      document.getElementById('modal-factura-pago').classList.remove('hidden');
+    } catch (err) {
+      alert('Error de red al consultar comprobante de pago');
+    }
+  },
+
+  async abrirModalCierreCaja() {
+    try {
+      const res = await fetch('/api/pagos/cierre-caja');
+      const data = await res.json();
+      if (!data.success) return;
+
+      const fmt = val => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val || 0);
+      document.getElementById('modal-cierre-efectivo').textContent = fmt(data.resumen.total_efectivo);
+      document.getElementById('modal-cierre-tarjeta').textContent = fmt(data.resumen.total_tarjeta);
+      document.getElementById('modal-cierre-transferencia').textContent = fmt(data.resumen.total_transferencia);
+      document.getElementById('modal-cierre-total').textContent = fmt(data.resumen.total_general);
+      document.getElementById('cierre-obs').value = '';
+
+      document.getElementById('modal-cierre-caja').classList.remove('hidden');
+    } catch (err) {
+      alert('Error al preparar arqueo de caja');
+    }
+  },
+
+  async ejecutarCierreCaja(e) {
+    e.preventDefault();
+    const observaciones = document.getElementById('cierre-obs').value.trim();
+
+    try {
+      const res = await fetch('/api/pagos/cierre-caja', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario_id: 1, observaciones })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`✅ Cierre de caja registrado exitosamente.\nCódigo: ${data.data.codigo_cierre}\nTotal Recaudado: $${data.data.total_general.toLocaleString('es-CO')}`);
+        this.cerrarModal('modal-cierre-caja');
+        this.cargarModuloPagos();
+      } else {
+        alert('❌ Error: ' + data.error);
+      }
+    } catch (err) {
+      alert('Error de conexión al cerrar caja');
+    }
+  },
+
+  async abrirModalRenovarMensualidad() {
+    try {
+      const res = await fetch('/api/mensualidades');
+      const json = await res.json();
+      if (!json.success) return;
+
+      const select = document.getElementById('pago-mens-id');
+      select.innerHTML = '<option value="">Seleccione abonado...</option>' + 
+        json.data.map(m => `
+          <option value="${m.id}" data-valor="${m.tipo_vehiculo === 'Motocicleta' ? 95000 : 180000}" data-titular="${m.nombres} ${m.apellidos}">
+            ${m.nombres} ${m.apellidos} - Placa: ${m.placa || 'N/A'} (Hasta: ${m.fecha_fin || 'Vencido'})
+          </option>
+        `).join('');
+
+      this.calcularTotalRenovacion();
+      document.getElementById('modal-renovar-mensualidad').classList.remove('hidden');
+    } catch (err) {
+      alert('Error al consultar lista de abonados');
+    }
+  },
+
+  calcularTotalRenovacion() {
+    const select = document.getElementById('pago-mens-id');
+    const selectedOpt = select.options[select.selectedIndex];
+    const meses = Number(document.getElementById('pago-mens-meses').value) || 1;
+    let valorUnitario = 180000;
+    if (selectedOpt && selectedOpt.getAttribute('data-valor')) {
+      valorUnitario = Number(selectedOpt.getAttribute('data-valor'));
+    }
+    const total = valorUnitario * meses;
+    const fmt = val => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val);
+    document.getElementById('pago-mens-total').textContent = fmt(total);
+    document.getElementById('pago-mens-monto').value = total;
+  },
+
+  async ejecutarPagoMensualidad(e) {
+    e.preventDefault();
+    const mensualidad_id = document.getElementById('pago-mens-id').value;
+    const meses = Number(document.getElementById('pago-mens-meses').value);
+    const metodo_pago = document.getElementById('pago-mens-metodo').value;
+    const monto_recibido = Number(document.getElementById('pago-mens-monto').value);
+
+    if (!mensualidad_id) {
+      alert('Seleccione un abonado para renovar');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/pagos/mensualidad', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mensualidad_id, meses, metodo_pago, monto_recibido, usuario_cajero_id: 1 })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`✅ Pago de mensualidad registrado con éxito.\nRecibo: ${data.numero_recibo}\nCliente: ${data.cliente}\nNueva Vigencia: ${data.nuevaFechaFin}`);
+        this.cerrarModal('modal-renovar-mensualidad');
+        this.abrirModalFacturaPago(data.numero_recibo);
+        this.cargarModuloPagos();
+        this.cargarMensualidades();
+      } else {
+        alert('❌ Error: ' + data.error);
+      }
+    } catch (err) {
+      alert('Error de conexión al procesar pago de mensualidad');
     }
   },
 
