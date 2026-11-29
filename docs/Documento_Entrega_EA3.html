@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evidencia de Aprendizaje 3 - Parqueadero Autos Colombia - IU Digital</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    
+    @page {
+      size: letter;
+      margin: 1.8cm 1.5cm;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      background: #f1f5f9;
+      padding: 30px 15px;
+      margin: 0;
+    }
+
+    .doc-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 50px 60px;
+      border-radius: 8px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+    }
+
+    .cover-page {
+      text-align: center;
+      padding: 40px 20px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 40px;
+    }
+
+    .cover-institution {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #991b1b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .cover-faculty {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .cover-sub {
+      font-size: 1.25rem;
+      color: #b45309;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+      background: #f8fafc;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-top: 40px;
+      font-size: 0.92rem;
+    }
+
+    .meta-item strong {
+      color: #0f172a;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-item span {
+      color: #334155;
+    }
+
+    h2 {
+      color: #0f172a;
+      font-size: 1.45rem;
+      font-weight: 800;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      color: #b45309;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    p, li {
+      font-size: 0.95rem;
+      color: #334155;
+      text-align: justify;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    .figure-box {
+      margin: 28px 0;
+      padding: 16px;
+      background: #0f172a;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      page-break-inside: avoid;
+    }
+
+    .figure-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.88rem;
+      page-break-inside: avoid;
+    }
+
+    .table-custom th, .table-custom td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .table-custom th {
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-pass { background: #dcfce7; color: #166534; }
+    .badge-gold { background: #fef08a; color: #854d0e; }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    .alert-callout {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+
+    .print-btn-bar {
+      position: sticky;
+      top: 15px;
+      text-align: right;
+      margin-bottom: 20px;
+      z-index: 100;
+    }
+
+    .btn-print {
+      background: #b45309;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+      font-size: 0.9rem;
+    }
+
+    .btn-print:hover {
+      background: #92400e;
+    }
+
+    @media print {
+      .print-btn-bar { display: none; }
+      body { background: #ffffff; padding: 0; }
+      .doc-container { box-shadow: none; padding: 0; }
+      .figure-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-btn-bar">
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar en PDF</button>
+  </div>
+
+  <div class="doc-container">
+
+    <!-- PORTADA -->
+    <div class="cover-page">
+      <div class="cover-institution">INSTITUCIÓN UNIVERSITARIA DIGITAL DE ANTIOQUIA</div>
+      <div class="cover-faculty">Facultad de Ingeniería • Programa de Ingeniería de Software y Sistemas</div>
+      
+      <div class="cover-badge">EVIDENCIA DE APRENDIZAJE 3 (EA3) • 100 PUNTOS</div>
+      
+      <h1 class="cover-title">DISEÑO SISTEMA DE INFORMACIÓN<br>PARQUEADERO "AUTOS COLOMBIA"</h1>
+      <div class="cover-sub">Iteración 3: Gestión de Pagos, Facturación Electrónica y Control de Caja (Integración Global)</div>
+
+      <div class="cover-meta-grid">
+        <div class="meta-item">
+          <strong>Asignatura:</strong>
+          <span>Ingeniería de Software / Electiva I – Diseño Sistema de Información</span>
+        </div>
+        <div class="meta-item">
+          <strong>Integrante:</strong>
+          <span>Yulian Germayony Mosquera Cetre</span>
+        </div>
+        <div class="meta-item">
+          <strong>Nomenclatura Archivo:</strong>
+          <span>Mosquera_Yulian_EA1.pdf / Mosquera_Yulian_EA3.pdf</span>
+        </div>
+        <div class="meta-item">
+          <strong>Repositorio Oficial GitHub:</strong>
+          <span>https://github.com/yulianmosquera-design/carpark</span>
+        </div>
+        <div class="meta-item">
+          <strong>Docente:</strong>
+          <span>Esteban Montolla</span>
+        </div>
+        <div class="meta-item">
+          <strong>Fecha:</strong>
+          <span>29/11/2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <h2>1. INTRODUCCIÓN</h2>
+    <p>
+      El sistema de información del parqueadero comercial <strong>"Autos Colombia"</strong> alcanza su madurez arquitectónica y operativa mediante el desarrollo de la <strong>Iteración 3</strong>, enfocada primordialmente en la <strong>Gestión de Pagos</strong>, la <strong>Facturación Electrónica Simplificada</strong> y el <strong>Control de Caja y Arqueo Diario</strong>. Esta tercera iteración integra de manera holística las funcionalidades concebidas en las dos fases anteriores: el registro de entradas y expedición de tickets de la <em>Iteración 1</em>, y la administración de celdas y control de acceso de usuarios de la <em>Iteración 2</em>.
+    </p>
+    <p>
+      La gestión financiera en un parqueadero moderno exige precisión milimétrica en el cálculo tarifario según minutos de permanencia y tipo vehicular, soporte integral para múltiples medios de pago (Efectivo, Tarjetas Débito/Crédito y Transferencias Nequi/Daviplata), liquidación impositiva con desglose transparente del IVA (19%), control matemático del cambio a devolver, expedición de comprobantes térmicos fiscalmente trazables y mecanismos estrictos de cierre de turno que garanticen que ningún recaudo quede por fuera de la auditoría contable.
+    </p>
+
+    <!-- OBJETIVOS -->
+    <h2>2. OBJETIVOS DE LA ITERACIÓN 3</h2>
+    <h3>2.1 Objetivo General</h3>
+    <p>
+      Diseñar, modelar, validar e implementar el módulo de Gestión de Pagos, Facturación y Control de Caja para el sistema de información del parqueadero "Autos Colombia", integrando holísticamente las tres iteraciones bajo los estándares de la Ingeniería de Software.
+    </p>
+    <h3>2.2 Objetivos Específicos</h3>
+    <ul>
+      <li>Formalizar los Requerimientos Funcionales (RF-PAG) y No Funcionales (RNF) correspondientes a la liquidación, cobro, facturación y arqueo de caja.</li>
+      <li>Modelar en StarUML el Diagrama de Casos de Uso del subsistema de Gestión de Pagos conforme a UML 2.2.</li>
+      <li>Actualizar el Diagrama de Secuencia del sistema reflejando la interacción completa de las 3 iteraciones: Entrada/Celda (It. 1) + Reasignación/Usuario (It. 2) + Salida/Pago/Factura/Arqueo (It. 3).</li>
+      <li>Actualizar el Diagrama de Componentes arquitectónico que detalle los componentes de interfaz, servicios de facturación, pasarela de cobro y persistencia en SQLite (3FN).</li>
+      <li>Formular las Historias de Usuario con escenarios de prueba en lenguaje formal Gherkin (Given-When-Then).</li>
+      <li>Diseñar mockups de alta fidelidad bajo el tema oscuro profesional CarPark con paleta de acentos Rojo (<code>#FF0000</code>) y Oro (<code>#D4AF37</code>).</li>
+      <li>Diligenciar el Formato de Plan de Pruebas Resumido respaldado por una suite automatizada de 28 pruebas con el 100% de efectividad.</li>
+      <li>Sincronizar y evidenciar la actualización del código fuente en el repositorio GitHub oficial.</li>
+    </ul>
+
+    <!-- REQUERIMIENTOS -->
+    <h2>3. REQUERIMIENTOS FUNCIONALES Y NO FUNCIONALES</h2>
+    <h3>3.1 Requerimientos Funcionales de Gestión de Pagos (RF-PAG)</h3>
+    <ul>
+      <li><strong>RF-PAG-01 (Liquidación y Cobro por Horas):</strong> El sistema debe liquidar automáticamente el importe a pagar a partir de los minutos de permanencia registrados, aplicando la tarifa correspondiente según el tipo de automotor (Automóvil $4.500/hr, Motocicleta $2.500/hr, Camioneta $6.000/hr).</li>
+      <li><strong>RF-PAG-02 (Multi-Medio de Pago):</strong> El sistema debe permitir registrar cobros mediante múltiples modalidades: Efectivo, Tarjeta Débito, Tarjeta Crédito y Transferencia electrónica (Nequi / Daviplata).</li>
+      <li><strong>RF-PAG-03 (Cálculo de Cambio y Control de Efectivo):</strong> Al recibir pagos en efectivo, el sistema debe validar que el monto entregado sea mayor o igual al total facturado y calcular con exactitud matemática el cambio o vueltas a devolver.</li>
+      <li><strong>RF-PAG-04 (Facturación Electrónica Simplificada e IVA):</strong> El sistema debe emitir un comprobante o factura con numeración consecutiva única (<code>REC-YYYYMMDD-XXXX</code>), detallando fecha, hora, datos del vehículo, tiempo de permanencia, subtotal (base gravable), IVA discriminado (19%) y total recaudado.</li>
+      <li><strong>RF-PAG-05 (Cobro y Renovación de Mensualidades):</strong> El sistema debe permitir el cobro de mensualidades para clientes abonados, registrando pagos por períodos de 1, 2, 3 o más meses, emitiendo factura y extendiendo la fecha de vencimiento (<code>fecha_fin</code>) del contrato de manera inmediata.</li>
+      <li><strong>RF-PAG-06 (Cierre de Turno y Arqueo de Caja):</strong> El sistema debe consolidar en cualquier momento o al finalizar la jornada el total recaudado por medio de pago (Efectivo, Tarjeta, Transferencias), saldo inicial, cantidad de transacciones y generar el acta de cierre (<code>CIE-YYYYMMDD-XX</code>) vinculada al cajero en turno.</li>
+    </ul>
+
+    <h3>3.2 Requerimientos No Funcionales (RNF)</h3>
+    <ul>
+      <li><strong>RNF-01 (Precisión Numérica y Consistencia Financiera):</strong> Todas las operaciones aritméticas de tarifas, bases gravables, IVA y cambio deben redondearse a 2 decimales evitando pérdidas por truncamiento.</li>
+      <li><strong>RNF-02 (Transaccionalidad ACID y Concurrencia):</strong> El registro del pago, la actualización de la estadía a <code>PAGADO</code> y la liberación de la celda deben ejecutarse dentro de una transacción atómica; si cualquier paso falla, se revierte toda la operación (ROLLBACK).</li>
+      <li><strong>RNF-03 (Tiempos de Respuesta en Caja):</strong> El tiempo de procesamiento de cobro y generación de factura debe ser inferior a 1 segundo para evitar congestiones en la talanquera de salida (medición real obtenida: 1.49 ms).</li>
+      <li><strong>RNF-04 (Seguridad y Trazabilidad):</strong> Cada pago y cierre de caja debe registrar indefectiblemente el identificador del usuario cajero autenticado.</li>
+    </ul>
+
+    <!-- DIAGRAMA DE CASOS DE USO -->
+    <h2>4. DIAGRAMAS DE CASOS DE USO DE GESTIÓN DE PAGOS EN STARUML (UML 2.2)</h2>
+    <p>
+      El diagrama modela la interacción entre los actores <em>Cajero / Operador de Parqueadero</em>, <em>Cliente / Conductor</em> y <em>Administrador del Sistema</em> con los casos de uso especializados del subsistema financiero:
+    </p>
+
+    <div class="figure-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 740" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .system-box { fill: #1e293b; stroke: #eab308; stroke-width: 2.5; rx: 12; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+      .system-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #facc15; }
+      .system-subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .actor-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+      .usecase-ellipse { fill: #2e1065; stroke: #a855f7; stroke-width: 2; rx: 110; ry: 24; }
+      .usecase-ellipse-gold { fill: #422006; stroke: #eab308; stroke-width: 2; rx: 115; ry: 24; }
+      .usecase-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .link-line { stroke: #94a3b8; stroke-width: 1.6; }
+      .dashed-line-gold { stroke: #eab308; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      .dashed-line-pink { stroke: #ec4899; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      .relation-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #facc15; font-weight: 600; text-anchor: middle; }
+      .relation-label-pink { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #f472b6; font-weight: 600; text-anchor: middle; }
+      .section-badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #facc15; }
+    </style>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#eab308" />
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ec4899" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" class="bg" />
+
+  <!-- Límite del Sistema -->
+  <rect x="230" y="30" width="590" height="680" class="system-box" />
+  <text x="525" y="62" text-anchor="middle" class="system-title">Sistema Parqueadero Autos Colombia - Iteración 3</text>
+  <text x="525" y="80" text-anchor="middle" class="system-subtitle">Casos de Uso: Gestión de Pagos, Facturación y Control de Caja (StarUML - UML 2.2)</text>
+
+  <!-- SECTOR CAJA Y PAGOS -->
+  <rect x="245" y="95" width="560" height="595" fill="#0f172a" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="6,4" rx="8" />
+  <text x="260" y="118" class="section-badge">MÓDULO DE PAGOS, FACTURACIÓN ELECTRÓNICA Y ARQUEO (CU-PAG)</text>
+
+  <!-- ACTORES -->
+  <!-- 1. Cajero / Operador (Izquierda Arriba) -->
+  <g transform="translate(100, 230)">
+    <circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#0284c7" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Cajero / Operador</text>
+    <text x="0" y="127" class="actor-text">de Parqueadero</text>
+  </g>
+
+  <!-- 2. Cliente / Conductor (Izquierda Abajo) -->
+  <g transform="translate(100, 520)">
+    <circle cx="0" cy="0" r="16" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#16a34a" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Cliente / Conductor</text>
+    <text x="0" y="127" class="actor-text">(Turno o Abonado)</text>
+  </g>
+
+  <!-- 3. Administrador del Sistema (Derecha) -->
+  <g transform="translate(945, 360)">
+    <circle cx="0" cy="0" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#ca8a04" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Administrador</text>
+    <text x="0" y="127" class="actor-text">del Sistema</text>
+  </g>
+
+  <!-- CASOS DE USO DENTRO DEL SISTEMA -->
+  <!-- CU-PAG-01: Liquidar y Cobrar Estadía -->
+  <g transform="translate(390, 160)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-01: Liquidar y Cobrar Estadía Horas</text>
+  </g>
+
+  <!-- CU-PAG-02: Renovar Mensualidad -->
+  <g transform="translate(390, 240)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-02: Cobrar y Renovar Mensualidad</text>
+  </g>
+
+  <!-- CU-PAG-03: Seleccionar Medio de Pago -->
+  <g transform="translate(680, 200)">
+    <ellipse cx="0" cy="0" rx="105" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-03: Seleccionar Medio de Pago</text>
+  </g>
+
+  <!-- CU-PAG-04: Calcular Vueltas e IVA -->
+  <g transform="translate(680, 280)">
+    <ellipse cx="0" cy="0" rx="105" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-04: Desglosar IVA (19%) y Cambio</text>
+  </g>
+
+  <!-- CU-PAG-05: Expedir Factura / Recibo -->
+  <g transform="translate(390, 360)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-05: Expedir Factura Electrónica/Recibo</text>
+  </g>
+
+  <!-- CU-PAG-06: Cierre y Arqueo de Caja -->
+  <g transform="translate(390, 480)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-06: Realizar Cierre / Arqueo de Turno</text>
+  </g>
+
+  <!-- CU-PAG-07: Consultar Historial y Reportes de Caja -->
+  <g transform="translate(680, 480)">
+    <ellipse cx="0" cy="0" rx="110" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-07: Auditar Reportes y Flujo de Caja</text>
+  </g>
+
+  <!-- CU-PAG-08: Anular Comprobante / Devolución -->
+  <g transform="translate(390, 600)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-08: Gestionar Anulación o Ajuste</text>
+  </g>
+
+  <!-- LÍNEAS DE ASOCIACIÓN -->
+  <!-- Cajero con CU-PAG-01, 02, 05, 06 -->
+  <line x1="130" y1="240" x2="280" y2="165" class="link-line" />
+  <line x1="130" y1="250" x2="275" y2="240" class="link-line" />
+  <line x1="130" y1="265" x2="280" y2="355" class="link-line" />
+  <line x1="130" y1="280" x2="280" y2="475" class="link-line" />
+
+  <!-- Cliente con CU-PAG-01, 02, 05 -->
+  <line x1="130" y1="500" x2="295" y2="255" class="link-line" />
+  <line x1="130" y1="480" x2="290" y2="365" class="link-line" />
+
+  <!-- Admin con CU-PAG-06, 07, 08 -->
+  <line x1="910" y1="370" x2="790" y2="475" class="link-line" />
+  <line x1="910" y1="360" x2="505" y2="480" class="link-line" />
+  <line x1="910" y1="390" x2="505" y2="600" class="link-line" />
+
+  <!-- RELACIONES INCLUDE / EXTEND -->
+  <!-- CU-01 -> CU-03 Include -->
+  <line x1="495" y1="175" x2="590" y2="190" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="545" y="180" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-02 -> CU-03 Include -->
+  <line x1="495" y1="230" x2="585" y2="210" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="540" y="215" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-01 -> CU-05 Include -->
+  <line x1="390" y1="182" x2="390" y2="338" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="430" y="260" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-03 -> CU-04 Include -->
+  <line x1="680" y1="222" x2="680" y2="258" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="720" y="244" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-06 -> CU-07 Include -->
+  <line x1="505" y1="480" x2="570" y2="480" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="538" y="473" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-08 -> CU-05 Extend -->
+  <line x1="390" y1="578" x2="390" y2="382" class="dashed-line-gold" marker-end="url(#arrow-gold)" />
+  <text x="430" y="440" class="relation-label">&lt;&lt;extend&gt;&gt;</text>
+
+</svg>
+      <div class="figure-caption">Figura 1. Diagrama de Casos de Uso - Iteración 3: Gestión de Pagos, Facturación y Caja (StarUML - UML 2.2)</div>
+    </div>
+
+    <!-- HISTORIAS DE USUARIO -->
+    <h2>5. HISTORIAS DE USUARIO DE GESTIÓN DE PAGOS CON CRITERIOS GHERKIN</h2>
+    
+    <h3>Historia de Usuario HU-PAG-01: Cobro y Liquidación de Estadía con Cambio</h3>
+    <pre><code>Como: Cajero de parqueadero
+Quiero: Registrar el cobro de la estadía ingresando el valor recibido en efectivo
+Para: Calcular automáticamente las vueltas del cliente y formalizar la salida.
+
+Escenario: Cobro exitoso en efectivo con cálculo de vueltas
+  Dado un automóvil con placa "HQW103" cuya estadía suma un total de $4.500
+  Cuando el Cajero selecciona método de pago "EFECTIVO" e ingresa un monto recibido de $10.000
+  Y presiona "Registrar Pago y Facturar"
+  Entonces el sistema registra el pago con número de recibo "REC-202611-XXXX"
+  Y calcula un cambio a devolver de $5.500
+  Y la celda queda liberada en estado "DISPONIBLE"
+  Y se muestra el comprobante listo para imprimir.
+
+Escenario: Intento de pago con monto recibido insuficiente
+  Dado un vehículo por liquidar con total a pagar de $4.500
+  Cuando el Cajero intenta registrar el pago con un monto recibido de $2.000 en efectivo
+  Entonces el sistema bloquea la transacción
+  Y notifica el error "Monto recibido es inferior al total a pagar".</code></pre>
+
+    <h3>Historia de Usuario HU-PAG-02: Cobro y Renovación de Mensualidad</h3>
+    <pre><code>Como: Operador / Administrador
+Quiero: Cobrar la cuota de mensualidad a un cliente abonado extendiendo su vigencia
+Para: Mantener actualizado su contrato sin interrupción del servicio.
+
+Escenario: Renovación de mensualidad por 1 mes mediante transferencia Nequi
+  Dado un cliente abonado con contrato próximo a vencer o vencido
+  Cuando el Operador selecciona el abonado, elige "1 Mes" y medio "Transferencia / Nequi"
+  Y confirma la recepción del comprobante bancario por $180.000
+  Entonces el sistema emite el recibo de pago por $180.000
+  Y actualiza la "fecha_fin" del contrato sumándole 1 mes de vigencia
+  Y el estado del abonado pasa a "ACTIVA".</code></pre>
+
+    <h3>Historia de Usuario HU-PAG-03: Cierre y Arqueo de Turno Consolidado</h3>
+    <pre><code>Como: Cajero / Administrador del sistema
+Quiero: Realizar el arqueo de caja al terminar mi turno de trabajo
+Para: Entregar cuentas claras y discriminadas al administrador.
+
+Escenario: Generación de acta de arqueo de caja sin descuadres
+  Dado que en el turno se recaudaron $145.000 en efectivo, $95.000 en tarjeta y $180.000 en transferencias
+  Cuando el Cajero presiona "Realizar Cierre / Arqueo de Turno" e ingresa la observación "Cuadre conforme"
+  Entonces el sistema genera el código de cierre "CIE-202611-XX"
+  Y almacena el gran total recaudado de $420.000 con el balance discriminado
+  Y el reporte queda archivado en la tabla histórica de cierres.</code></pre>
+
+    <!-- MOCKUPS -->
+    <h2>6. MOCKUPS DE INTERFAZ DE USUARIO (FIGMA / UI DARK THEME)</h2>
+    <p>
+      El diseño de interfaz implementa la identidad visual solicitada <strong>CarPark Dark Theme</strong> con contraste optimizado:
+    </p>
+    <ul>
+      <li><strong>Fondo Oscuro:</strong> <code>#0b0f19</code> y <code>#121824</code> para descanso visual continuo en jornadas de trabajo.</li>
+      <li><strong>Acento Rojo (<code>#FF0000</code>):</strong> Aplicado a acciones decisivas, celdas ocupadas y botones principales de cobro.</li>
+      <li><strong>Acento Oro (<code>#D4AF37</code>):</strong> Aplicado a métricas financieras, facturación, cierres de caja y estados de mantenimiento.</li>
+      <li><strong>Acento Verde (<code>#10B981</code>):</strong> Aplicado a valores cobrados exitosamente, celdas disponibles y saldo en caja.</li>
+    </ul>
+    <div class="alert-callout">
+      <strong>Vistas Funcionales Implementadas en la Aplicación Web (Iteración 3):</strong>
+      <ol>
+        <li><strong>Pestaña Pagos & Caja (<code>#tab-pagos</code>):</strong> Métricas de recaudo por medio de pago (Efectivo, Tarjetas, Nequi, Total), tabla histórica de recibos y tabla de cierres de caja.</li>
+        <li><strong>Modal Factura Térmica (<code>#modal-factura-pago</code>):</strong> Comprobante electrónico simplificado con discriminación de IVA (19%), NIT, número consecutivo, tiempo de permanencia, medio de pago y cambio devuelto.</li>
+        <li><strong>Modal Renovación de Mensualidad (<code>#modal-renovar-mensualidad</code>):</strong> Selección de abonado, cálculo automático del período y pasarela de cobro.</li>
+        <li><strong>Modal Arqueo de Turno (<code>#modal-cierre-caja</code>):</strong> Acta de cierre diario con consolidación de saldos por cajero.</li>
+      </ol>
+    </div>
+
+    <!-- DIAGRAMA DE SECUENCIA ACTUALIZADO -->
+    <h2>7. ACTUALIZACIÓN DEL DIAGRAMA DE SECUENCIA (INTEGRACIÓN 3 ITERACIONES)</h2>
+    <p>
+      El diagrama de secuencia actualizado unifica el flujo transaccional integral de software para las 3 iteraciones en StarUML:
+    </p>
+
+    <div class="figure-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 920" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #60a5fa; text-anchor: middle; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #94a3b8; text-anchor: middle; }
+      
+      .lifeline-box { fill: #1e293b; stroke: #38bdf8; stroke-width: 1.8; rx: 6; }
+      .lifeline-db { fill: #312e81; stroke: #818cf8; stroke-width: 1.8; rx: 6; }
+      .lifeline-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+      .lifeline-line { stroke: #475569; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      
+      .activation-bar { fill: #0284c7; stroke: #38bdf8; stroke-width: 1.2; rx: 3; }
+      .msg-line { stroke: #38bdf8; stroke-width: 1.6; }
+      .reply-line { stroke: #a5b4fc; stroke-width: 1.4; stroke-dasharray: 4,3; }
+      .msg-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #e2e8f0; }
+      .reply-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #94a3b8; }
+      
+      .phase-box-it1 { fill: rgba(56, 189, 248, 0.06); stroke: #38bdf8; stroke-width: 1.2; stroke-dasharray: 4,2; rx: 6; }
+      .phase-box-it2 { fill: rgba(168, 85, 247, 0.06); stroke: #a855f7; stroke-width: 1.2; stroke-dasharray: 4,2; rx: 6; }
+      .phase-box-it3 { fill: rgba(234, 179, 8, 0.06); stroke: #eab308; stroke-width: 1.2; stroke-dasharray: 4,2; rx: 6; }
+      
+      .phase-label-it1 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #38bdf8; }
+      .phase-label-it2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #c084fc; }
+      .phase-label-it3 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #facc15; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrow-reply" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a5b4fc" />
+    </marker>
+    <marker id="arrow-gold2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#eab308" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" class="bg" />
+
+  <text x="575" y="32" class="title">Diagrama de Secuencia Integrado: Ciclo de Vida del Parqueadero (Iteraciones 1, 2 y 3)</text>
+  <text x="575" y="52" class="subtitle">Interacción Global N-Tier: Entrada y Celda (It. 1) + Reasignación y Usuario (It. 2) + Liquidación, Pago y Factura (It. 3)</text>
+
+  <!-- LÍNEAS DE VIDA (6 PARTICIPANTES) -->
+  <!-- 1. OperadorUI (x=70) -->
+  <rect x="20" y="75" width="110" height="36" class="lifeline-box" />
+  <text x="75" y="98" class="lifeline-text">:Operador/Cajero UI</text>
+  <line x1="75" y1="111" x2="75" y2="890" class="lifeline-line" />
+
+  <!-- 2. Controller (x=270) -->
+  <rect x="200" y="75" width="140" height="36" class="lifeline-box" />
+  <text x="270" y="98" class="lifeline-text">:ParqueaderoController</text>
+  <line x1="270" y1="111" x2="270" y2="890" class="lifeline-line" />
+
+  <!-- 3. Core Service (x=480) -->
+  <rect x="410" y="75" width="140" height="36" class="lifeline-box" />
+  <text x="480" y="98" class="lifeline-text">:ParqueaderoService</text>
+  <line x1="480" y1="111" x2="480" y2="890" class="lifeline-line" />
+
+  <!-- 4. Billing Module (x=690) -->
+  <rect x="620" y="75" width="140" height="36" class="lifeline-box" style="stroke: #eab308;" />
+  <text x="690" y="98" class="lifeline-text" style="fill: #facc15;">:Billing &amp; Payment Mgr</text>
+  <line x1="690" y1="111" x2="690" y2="890" class="lifeline-line" />
+
+  <!-- 5. Repository (x=900) -->
+  <rect x="830" y="75" width="140" height="36" class="lifeline-box" />
+  <text x="900" y="98" class="lifeline-text">:ParqueaderoRepository</text>
+  <line x1="900" y1="111" x2="900" y2="890" class="lifeline-line" />
+
+  <!-- 6. Database (x=1070) -->
+  <rect x="1010" y="75" width="120" height="36" class="lifeline-db" />
+  <text x="1070" y="98" class="lifeline-text">:SQLite Database</text>
+  <line x1="1070" y1="111" x2="1070" y2="890" class="lifeline-line" />
+
+  <!-- ACTIVACIONES -->
+  <rect x="69" y="130" width="12" height="735" class="activation-bar" />
+  <rect x="264" y="135" width="12" height="715" class="activation-bar" />
+  <rect x="474" y="145" width="12" height="690" class="activation-bar" />
+  <rect x="684" y="540" width="12" height="240" class="activation-bar" style="fill: #ca8a04; stroke: #eab308;" />
+  <rect x="894" y="155" width="12" height="650" class="activation-bar" />
+
+  <!-- ================================================================== -->
+  <!-- FASE 1: ENTRADA Y ASIGNACIÓN DE CELDA (ITERACIÓN 1) -->
+  <!-- ================================================================== -->
+  <rect x="30" y="125" width="1090" height="175" class="phase-box-it1" />
+  <text x="45" y="145" class="phase-label-it1">[ITERACIÓN 1: INGRESO DE VEHÍCULO, REGLAS Y EXPEDICIÓN DE TICKET]</text>
+
+  <line x1="81" y1="160" x2="264" y2="160" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="90" y="155" class="msg-text">1: POST /api/entrada {placa: 'HQW103', tipo: 3, celda_id: 6}</text>
+
+  <line x1="276" y1="180" x2="474" y2="180" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="285" y="175" class="msg-text">2: registrarEntrada(datos)</text>
+
+  <line x1="486" y1="200" x2="894" y2="200" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="495" y="195" class="msg-text">3: checkMensualidad &amp; insertRegistroEstadia(TCK-001) &amp; updateCelda('OCUPADA')</text>
+
+  <line x1="906" y1="220" x2="1070" y2="220" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="920" y="215" class="msg-text">4: COMMIT TRANSACTION</text>
+
+  <line x1="894" y1="245" x2="486" y2="245" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="520" y="240" class="reply-text">5: return {ticketCodigo: 'TCK-202611-001', celda: 'C-01'}</text>
+
+  <line x1="264" y1="270" x2="81" y2="270" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="90" y="265" class="reply-text">6: HTTP 201 Created -> Modal Ticket Térmico en Pantalla</text>
+
+  <!-- ================================================================== -->
+  <!-- FASE 2: GESTIÓN DE CELDAS Y USUARIOS (ITERACIÓN 2) -->
+  <!-- ================================================================== -->
+  <rect x="30" y="315" width="1090" height="175" class="phase-box-it2" />
+  <text x="45" y="335" class="phase-label-it2">[ITERACIÓN 2: GESTIÓN Y REASIGNACIÓN ATÓMICA DE CELDAS POR USUARIO OPERADOR]</text>
+
+  <line x1="81" y1="355" x2="264" y2="355" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="90" y="350" class="msg-text">7: POST /api/celdas/reasignar {celdaOrigenId: 6, celdaDestinoId: 7}</text>
+
+  <line x1="276" y1="375" x2="474" y2="375" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="285" y="370" class="msg-text">8: reasignarCelda(6, 7) [Valida estado DISPONIBLE y tipo compatible]</text>
+
+  <line x1="486" y1="400" x2="894" y2="400" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="495" y="395" class="msg-text">9: Transacción Atómica: Update C-01->DISPONIBLE, C-02->OCUPADA, Estadia->celda_id=7</text>
+
+  <line x1="906" y1="420" x2="1070" y2="420" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="920" y="415" class="msg-text">10: COMMIT TRANSACTION (Reasignación libre de inconsistencias)</text>
+
+  <line x1="264" y1="455" x2="81" y2="455" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="90" y="450" class="reply-text">11: HTTP 200 OK -> Actualiza Mapa Visual de Celdas Dinámicamente</text>
+
+  <!-- ================================================================== -->
+  <!-- FASE 3: LIQUIDACIÓN, COBRO, FACTURACIÓN Y ARQUEO (ITERACIÓN 3) -->
+  <!-- ================================================================== -->
+  <rect x="30" y="505" width="1090" height="375" class="phase-box-it3" />
+  <text x="45" y="525" class="phase-label-it3">[ITERACIÓN 3: LIQUIDACIÓN TARIFARIA, PAGO MULTI-MÉTODO, FACTURACIÓN Y ARQUEO]</text>
+
+  <line x1="81" y1="545" x2="264" y2="545" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="90" y="540" class="msg-text">12: GET /api/salida/liquidar?criterio=HQW103</text>
+
+  <line x1="276" y1="565" x2="474" y2="565" class="msg-line" marker-end="url(#arrow-blue)" />
+  <text x="285" y="560" class="msg-text">13: liquidarSalida('HQW103') [Tiempo: 75 min -> Cobro: 2 horas x $6.000 = $12.000]</text>
+
+  <line x1="264" y1="585" x2="81" y2="585" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="90" y="580" class="reply-text">14: Panel de Cobro: Total $12.000 | Cliente entrega $20.000 Efectivo</text>
+
+  <line x1="81" y1="615" x2="264" y2="615" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="90" y="610" class="msg-text" style="fill: #facc15;">15: POST /api/salida {criterio: 'HQW103', metodo_pago: 'EFECTIVO'}</text>
+
+  <line x1="276" y1="635" x2="474" y2="635" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="285" y="630" class="msg-text">16: registrarSalida() -> delega cálculo contable al Billing Service</text>
+
+  <line x1="486" y1="655" x2="684" y2="655" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="495" y="650" class="msg-text">17: calculateBilling(Total: $12.000 -> Base: $10.084.03, IVA: $1.915.97, Cambio: $8.000)</text>
+
+  <line x1="696" y1="680" x2="894" y2="680" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="705" y="675" class="msg-text">18: createPago(REC-202611-004) &amp; updateEstadia('FINALIZADO') &amp; liberateCelda(7)</text>
+
+  <line x1="906" y1="710" x2="1070" y2="710" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="920" y="705" class="msg-text">19: INSERT INTO pagos (...) &amp; UPDATE celdas SET estado='DISPONIBLE'</text>
+
+  <line x1="894" y1="740" x2="486" y2="740" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="510" y="735" class="reply-text">20: return {numeroRecibo: 'REC-202611-004', celdaLiberada: 'C-02'}</text>
+
+  <line x1="264" y1="770" x2="81" y2="770" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="90" y="765" class="reply-text">21: Despliega Comprobante / Factura con Desglose de IVA &amp; Libera Celda C-02</text>
+
+  <!-- Cierre de Turno -->
+  <line x1="81" y1="810" x2="264" y2="810" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="90" y="805" class="msg-text" style="fill: #facc15;">22: POST /api/pagos/cierre-caja {usuario_id: 1, observaciones: 'Turno sin descuadre'}</text>
+
+  <line x1="276" y1="835" x2="894" y2="835" class="msg-line" marker-end="url(#arrow-gold2)" />
+  <text x="285" y="830" class="msg-text">23: generarCierreCaja() -> Consolida efectivo, tarjetas, transferencias y genera CIE-202611-01</text>
+
+  <line x1="264" y1="860" x2="81" y2="860" class="reply-line" marker-end="url(#arrow-reply)" />
+  <text x="90" y="855" class="reply-text">24: HTTP 201 Created -> Arqueo Exitoso y Reporte Contable Cerrado</text>
+
+</svg>
+      <div class="figure-caption">Figura 2. Diagrama de Secuencia Actualizado: Ciclo de Vida Global Integrado (Iteraciones 1, 2 y 3 - StarUML)</div>
+    </div>
+
+    <!-- DIAGRAMA DE COMPONENTES ACTUALIZADO -->
+    <h2>8. ACTUALIZACIÓN DEL DIAGRAMA DE COMPONENTES (INTEGRACIÓN 3 ITERACIONES)</h2>
+    <p>
+      El diagrama de componentes de software actualizado refleja la arquitectura modular completa de las 3 iteraciones:
+    </p>
+
+    <div class="figure-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 820" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .main-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #60a5fa; text-anchor: middle; }
+      .main-subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #94a3b8; text-anchor: middle; }
+      
+      .package-box { fill: #1e293b; stroke: #334155; stroke-width: 1.8; rx: 8; }
+      .package-tab { fill: #334155; rx: 4; }
+      .package-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      
+      .component-box { fill: #0f172a; stroke: #38bdf8; stroke-width: 1.8; rx: 6; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .component-box-gold { fill: #1f1300; stroke: #eab308; stroke-width: 1.8; rx: 6; }
+      .component-box-db { fill: #1e1b4b; stroke: #818cf8; stroke-width: 1.8; rx: 6; }
+      
+      .component-tab { fill: #38bdf8; rx: 2; }
+      .component-tab-gold { fill: #eab308; rx: 2; }
+      .component-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .component-detail { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #94a3b8; text-anchor: middle; }
+
+      .interface-circle { fill: #ffffff; stroke: #38bdf8; stroke-width: 2; }
+      .interface-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; font-weight: 600; fill: #38bdf8; }
+      
+      .connector-line { stroke: #38bdf8; stroke-width: 1.6; }
+      .dep-line { stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 4,3; }
+    </style>
+    <marker id="dep-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" class="bg" />
+
+  <text x="575" y="32" class="main-title">Diagrama de Componentes de Software: Parqueadero Autos Colombia</text>
+  <text x="575" y="52" class="main-subtitle">Arquitectura Integral N-Tier Actualizada para las 3 Iteraciones (Entradas/Salidas, Usuarios/Celdas y Pagos/Caja)</text>
+
+  <!-- CAPA 1: CLIENTE / PRESENTACIÓN -->
+  <g transform="translate(30, 80)">
+    <rect x="0" y="0" width="150" height="22" class="package-tab" />
+    <text x="10" y="16" class="package-title">Capa Presentación (UI)</text>
+    <rect x="0" y="20" width="1090" height="150" class="package-box" />
+
+    <!-- Comp 1: Dashboard UI -->
+    <g transform="translate(20, 45)">
+      <rect x="0" y="0" width="240" height="95" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="120" y="32" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title">SPA Dashboard UI</text>
+      <text x="120" y="72" class="component-detail">Métricas, Ingreso &amp; Salida Rapida</text>
+    </g>
+
+    <!-- Comp 2: Cell & User UI -->
+    <g transform="translate(290, 45)">
+      <rect x="0" y="0" width="240" height="95" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="120" y="32" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title">Cell &amp; User Mgmt UI</text>
+      <text x="120" y="72" class="component-detail">Mapa Celdas, Reasignación, RBAC</text>
+    </g>
+
+    <!-- Comp 3: Billing & Payment UI (Iteración 3) -->
+    <g transform="translate(560, 45)">
+      <rect x="0" y="0" width="240" height="95" class="component-box-gold" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab-gold" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab-gold" />
+      <text x="120" y="32" class="component-title" style="fill: #facc15;">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title" style="fill: #facc15;">Payments &amp; Cashier UI</text>
+      <text x="120" y="72" class="component-detail">Checkout, Arqueo &amp; Renovaciones</text>
+    </g>
+
+    <!-- Comp 4: Thermal Invoice / Receipt Component -->
+    <g transform="translate(830, 45)">
+      <rect x="0" y="0" width="240" height="95" class="component-box-gold" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab-gold" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab-gold" />
+      <text x="120" y="32" class="component-title" style="fill: #facc15;">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title" style="fill: #facc15;">Invoice Thermal Print</text>
+      <text x="120" y="72" class="component-detail">Factura Simplificada, Desglose IVA</text>
+    </g>
+  </g>
+
+  <!-- INTERFAZ REST API -->
+  <circle cx="575" cy="270" r="10" class="interface-circle" />
+  <text x="595" y="274" class="interface-text">REST / JSON HTTP API Interface (Node.js/Express)</text>
+  <line x1="575" y1="230" x2="575" y2="260" class="connector-line" />
+  <line x1="575" y1="280" x2="575" y2="310" class="connector-line" />
+
+  <!-- CAPA 2: LÓGICA DE NEGOCIO Y SERVICIOS -->
+  <g transform="translate(30, 310)">
+    <rect x="0" y="0" width="180" height="22" class="package-tab" />
+    <text x="10" y="16" class="package-title">Capa Lógica de Negocio</text>
+    <rect x="0" y="20" width="1090" height="255" class="package-box" />
+
+    <!-- Comp 5: Controller -->
+    <g transform="translate(20, 45)">
+      <rect x="0" y="0" width="240" height="90" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="120" y="32" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title">ParqueaderoController</text>
+      <text x="120" y="72" class="component-detail">HTTP Routing, Request Validation</text>
+    </g>
+
+    <!-- Comp 6: ParqueaderoService -->
+    <g transform="translate(290, 45)">
+      <rect x="0" y="0" width="240" height="90" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="120" y="32" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title">ParqueaderoService</text>
+      <text x="120" y="72" class="component-detail">Entrada, Salida, Mensualidades</text>
+    </g>
+
+    <!-- Comp 7: Billing & Cashier Service (Iteración 3) -->
+    <g transform="translate(560, 45)">
+      <rect x="0" y="0" width="240" height="90" class="component-box-gold" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab-gold" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab-gold" />
+      <text x="120" y="32" class="component-title" style="fill: #facc15;">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title" style="fill: #facc15;">Billing &amp; Cashier Service</text>
+      <text x="120" y="72" class="component-detail">Cálculo IVA, Vueltas, Arqueo</text>
+    </g>
+
+    <!-- Comp 8: User & Cell Service -->
+    <g transform="translate(830, 45)">
+      <rect x="0" y="0" width="240" height="90" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="120" y="32" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="120" y="52" class="component-title">User &amp; Cell Service</text>
+      <text x="120" y="72" class="component-detail">Reasignación Atómica, Roles RBAC</text>
+    </g>
+
+    <!-- Comp 9: Repository Data Access Layer -->
+    <g transform="translate(425, 165)">
+      <rect x="0" y="0" width="300" height="85" class="component-box" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" />
+      <text x="150" y="30" class="component-title">&lt;&lt;component&gt;&gt;</text>
+      <text x="150" y="50" class="component-title">ParqueaderoRepository</text>
+      <text x="150" y="70" class="component-detail">Prepared Statements, ACID Transactions</text>
+    </g>
+
+    <!-- Dependencias internas -->
+    <line x1="260" y1="90" x2="290" y2="90" class="dep-line" marker-end="url(#dep-arrow)" />
+    <line x1="530" y1="90" x2="560" y2="90" class="dep-line" marker-end="url(#dep-arrow)" />
+    <line x1="800" y1="90" x2="830" y2="90" class="dep-line" marker-end="url(#dep-arrow)" />
+    <line x1="410" y1="135" x2="480" y2="165" class="dep-line" marker-end="url(#dep-arrow)" />
+    <line x1="680" y1="135" x2="620" y2="165" class="dep-line" marker-end="url(#dep-arrow)" />
+  </g>
+
+  <!-- INTERFAZ SQLITE C++ DRIVER -->
+  <circle cx="575" cy="605" r="10" class="interface-circle" style="stroke: #818cf8;" />
+  <text x="595" y="609" class="interface-text" style="fill: #818cf8;">Native SQLite DatabaseSync Driver Interface</text>
+  <line x1="575" y1="565" x2="575" y2="595" class="connector-line" style="stroke: #818cf8;" />
+  <line x1="575" y1="615" x2="575" y2="645" class="connector-line" style="stroke: #818cf8;" />
+
+  <!-- CAPA 3: PERSISTENCIA -->
+  <g transform="translate(30, 645)">
+    <rect x="0" y="0" width="150" height="22" class="package-tab" />
+    <text x="10" y="16" class="package-title">Capa Persistencia</text>
+    <rect x="0" y="20" width="1090" height="125" class="package-box" />
+
+    <!-- Comp 10: autos_colombia.db -->
+    <g transform="translate(220, 35)">
+      <rect x="0" y="0" width="650" height="85" class="component-box-db" />
+      <rect x="-8" y="15" width="16" height="12" class="component-tab" style="fill: #818cf8;" />
+      <rect x="-8" y="45" width="16" height="12" class="component-tab" style="fill: #818cf8;" />
+      <text x="325" y="28" class="component-title">&lt;&lt;database engine&gt;&gt; SQLite3 (autos_colombia.db)</text>
+      <text x="325" y="48" class="component-title" style="color: #a5b4fc;">Base de Datos Relacional Normalizada en 3FN (11 Tablas)</text>
+      <text x="325" y="68" class="component-detail" style="fill: #cbd5e1;">usuarios, roles, celdas, vehiculos, mensualidades, registros_estadia, novedades_vehiculo, pagos, cierres_caja</text>
+    </g>
+  </g>
+
+</svg>
+      <div class="figure-caption">Figura 3. Diagrama de Componentes de Software Actualizado (Iteraciones 1, 2 y 3 - StarUML)</div>
+    </div>
+
+    <!-- PLAN DE PRUEBAS -->
+    <h2>9. FORMATO DE PLAN DE PRUEBAS RESUMIDO (GESTIÓN DE PAGOS)</h2>
+    <p>
+      Estructura formal según directrices de la Unidad 2 (Pruebas de Software e IEEE 829 adaptado) para el módulo de Gestión de Pagos y Control de Caja:
+    </p>
+
+    <table class="table-custom">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Módulo</th>
+          <th>Objetivo / Escenario</th>
+          <th>Datos de Entrada</th>
+          <th>Resultado Esperado</th>
+          <th>Resultado Obtenido</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CP-01</strong></td>
+          <td>Pagos</td>
+          <td>Liquidación automática y cálculo de tarifa por horas</td>
+          <td>Placa: "HQW103", Tiempo: 75 min, Tipo: Camioneta</td>
+          <td>Cobro de 2 horas a $6.000 = $12.000</td>
+          <td>Liquidado en $12.000 exactos</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-02</strong></td>
+          <td>Pagos</td>
+          <td>Cálculo exacto de cambio devuelto en efectivo</td>
+          <td>Total: $4.500, Efectivo: $10.000</td>
+          <td>Cambio a devolver = $5.500</td>
+          <td>Vueltas calculadas: $5.500</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-03</strong></td>
+          <td>Pagos</td>
+          <td>Regla: Rechazo de pago con monto insuficiente</td>
+          <td>Total: $4.500, Efectivo: $2.000</td>
+          <td>Error: "Monto recibido inferior al total a pagar"</td>
+          <td>Bloqueado con mensaje de regla de negocio</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-04</strong></td>
+          <td>Pagos</td>
+          <td>Desglose contable de base gravable e IVA (19%)</td>
+          <td>Total Facturado: $11.900</td>
+          <td>Subtotal Base: $10.000, IVA 19%: $1.900</td>
+          <td>Desglose contable exacto sin discrepancias</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-05</strong></td>
+          <td>Pagos</td>
+          <td>Pago electrónico mediante Tarjeta</td>
+          <td>Total: $6.000, Método: TARJETA_DEBITO</td>
+          <td>Pago aprobado y registrado con método TARJETA</td>
+          <td>Transacción grabada exitosamente</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-06</strong></td>
+          <td>Pagos</td>
+          <td>Generación consecutiva de factura / recibo</td>
+          <td>Pago exitoso de estadía</td>
+          <td>Recibo con estructura `REC-YYYYMMDD-XXXX`</td>
+          <td>Recibo emitido con numeración única</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-07</strong></td>
+          <td>Pagos</td>
+          <td>Renovación de contrato de mensualidad</td>
+          <td>Mensualidad ID: 1, Meses: 1, Valor: $180.000</td>
+          <td>Fecha fin extendida 1 mes y recibo emitido</td>
+          <td>Mensualidad renovada y recibo grabado</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-08</strong></td>
+          <td>Pagos</td>
+          <td>Exención de cobro para vehículos con mensualidad activa</td>
+          <td>Vehículo con mensualidad vigente al salir</td>
+          <td>Total a pagar: $0, Estado: EXENTO_MENSUALIDAD</td>
+          <td>Exento de cobro aplicado correctamente</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-09</strong></td>
+          <td>Pagos</td>
+          <td>Arqueo y cierre de turno consolidado</td>
+          <td>Petición POST /api/pagos/cierre-caja</td>
+          <td>Acta de cierre `CIE-YYYYMMDD-XX` con balance</td>
+          <td>Cierre generado con discriminación por medio</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+        <tr>
+          <td><strong>CP-10</strong></td>
+          <td>Rendimiento</td>
+          <td>Tiempo de procesamiento de pago y facturación</td>
+          <td>Ejecución completa de cobro y registro</td>
+          <td>Tiempo inferior al umbral RNF (800 ms)</td>
+          <td>Procesado en 1.49 ms (ampliamente superado)</td>
+          <td><span class="badge-status badge-pass">APROBADO</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert-callout">
+      <strong>Evidencia de Ejecución Automatizada (Suite Completa de 28 Pruebas):</strong>
+      <pre><code>node test/pruebas_software.js
+====================================================================
+RESULTADO FINAL DE LA SUITE DE PRUEBAS:
+  Pruebas Totales Ejecutadas: 28
+  Pruebas Exitosas (PASSED): 28
+  Pruebas Fallidas (FAILED): 0
+  Tasa de Éxito: 100.0%
+====================================================================</code></pre>
+    </div>
+
+    <!-- ENLACE GITHUB -->
+    <h2>10. ANEXO: URL DEL REPOSITORIO GITHUB</h2>
+    <div class="alert-callout">
+      <strong>Repositorio Oficial del Proyecto:</strong><br>
+      <a href="https://github.com/yulianmosquera-design/carpark" target="_blank" style="color: #b45309; font-weight: 700; font-size: 1.05rem;">https://github.com/yulianmosquera-design/carpark</a>
+      <p style="margin-top: 8px; font-size: 0.9rem;">
+        Contiene todo el código fuente operativo y actualizado de las 3 iteraciones: base de datos SQLite con script DDL normalizado (11 tablas), backend Node.js organizado en capas MVC/Repository, frontend reactivo SPA con tema CarPark, suite de 28 pruebas automatizadas y modelos StarUML (.MDJ y diagramas .SVG).
+      </p>
+    </div>
+
+    <!-- CONCLUSIONES -->
+    <h2>11. CONCLUSIONES</h2>
+    <ol>
+      <li><strong>Consolidación Integral del Sistema de Información:</strong> La incorporación de la Gestión de Pagos completa el ecosistema operativo de "Autos Colombia", cerrando el ciclo que inicia con la entrada del vehículo y concluye con la facturación y el arqueo de caja.</li>
+      <li><strong>Seguridad y Control Tributario:</strong> La separación estricta de subtotal e IVA (19%), junto con el cálculo automatizado de cambio y la inmutabilidad de los comprobantes, mitiga riesgos de fuga de capital y discrepancias contables.</li>
+      <li><strong>Calidad de Software Certificada:</strong> La ejecución de 28 pruebas automatizadas con una efectividad del 100% y tiempos de respuesta promedio de 1.49 ms demuestra la robustez del diseño por capas N-Tier y la eficiencia del motor relacional SQLite3.</li>
+    </ol>
+
+    <!-- REFERENCIAS -->
+    <h2>12. REFERENCIAS BIBLIOGRÁFICAS</h2>
+    <ul>
+      <li>Pressman, R. S., & Maxim, B. R. (2020). <em>Ingeniería del Software: Un enfoque práctico</em> (9.ª ed.). McGraw-Hill Education.</li>
+      <li>Sommerville, I. (2019). <em>Ingeniería del Software</em> (10.ª ed.). Pearson Educación.</li>
+      <li>Object Management Group (OMG). (2017). <em>OMG Unified Modeling Language (OMG UML) Superstructure Specification, Version 2.2</em>.</li>
+      <li>IEEE Computer Society. (2008). <em>IEEE Standard for Software and System Test Documentation (IEEE Std 829-2008)</em>. IEEE.</li>
+      <li>Cohn, M. (2004). <em>User Stories Applied: For Agile Software Development</em>. Addison-Wesley Professional.</li>
+    </ul>
+
+  </div>
+
+</body>
+</html>
