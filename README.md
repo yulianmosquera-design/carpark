@@ -86,7 +86,7 @@ YULIAN/
 ---
 
 ## 👥 Autores y Créditos
-- **Autor:** Yulian Germayony Mosquera Cetre
-- **Materia:**  Ingeniería de Software 
-- **Institución:** INSTITUCIÓN UNIVERSITARIA DIGITAL DE ANTIOQUIA
-- **Fecha:** 08/11/2026
+- **Autores:** Yulian & Equipo de Trabajo
+- **Materia:** Electiva I – Diseño Sistema de Información
+- **Institución:** Universidad / Institución de Educación Superior
+- **Año:** 2026
