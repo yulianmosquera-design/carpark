@@ -1,0 +1,133 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAF8AutosColombiaProjectIteracion3",
+  "name": "SistemaParqueaderoAutosColombia_Iteracion3",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAF8ModelCasosDeUsoPagos",
+      "name": "Modelo de Casos de Uso - Iteración 3: Gestión de Pagos",
+      "ownedElements": [
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAActorCajero",
+          "name": "Cajero / Operador de Parqueadero"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAActorCliente",
+          "name": "Cliente / Conductor"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAActorAdmin",
+          "name": "Administrador del Sistema"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG01",
+          "name": "CU-PAG-01: Liquidar y Cobrar Estadía Horas"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG02",
+          "name": "CU-PAG-02: Cobrar y Renovar Mensualidad"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG03",
+          "name": "CU-PAG-03: Seleccionar Medio de Pago"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG04",
+          "name": "CU-PAG-04: Desglosar IVA (19%) y Cambio"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG05",
+          "name": "CU-PAG-05: Expedir Factura Electrónica/Recibo"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG06",
+          "name": "CU-PAG-06: Realizar Cierre / Arqueo de Turno"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG07",
+          "name": "CU-PAG-07: Auditar Reportes y Flujo de Caja"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAUC_PAG08",
+          "name": "CU-PAG-08: Gestionar Anulación o Ajuste"
+        }
+      ]
+    },
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAF8ModelSecuencia3Iter",
+      "name": "Modelo de Interacción - Secuencia Completo 3 Iteraciones",
+      "ownedElements": [
+        {
+          "_type": "UMLInteraction",
+          "_id": "AAAAInteractionGlobal3Iter",
+          "name": "Secuencia Global: Entrada -> Celda/Usuario -> Liquidación, Pago y Arqueo"
+        }
+      ]
+    },
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAF8ModelComponents3Iter",
+      "name": "Modelo de Componentes - 3 Iteraciones",
+      "ownedElements": [
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompUI_Dashboard",
+          "name": "SPA Dashboard UI"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompUI_CellUser",
+          "name": "Cell & User Mgmt UI"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompUI_Payments",
+          "name": "Payments & Cashier UI"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompUI_Invoice",
+          "name": "Invoice Thermal Print"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompBackend_Controller",
+          "name": "ParqueaderoController"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompBackend_Service",
+          "name": "ParqueaderoService"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompBackend_Billing",
+          "name": "Billing & Cashier Service"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompBackend_Repo",
+          "name": "ParqueaderoRepository"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "AAAACompDB_Engine",
+          "name": "SQLite3 Database Engine (autos_colombia.db)"
+        }
+      ]
+    }
+  ]
+}
