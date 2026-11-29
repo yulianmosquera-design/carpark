@@ -362,6 +362,231 @@ class ParqueaderoRepository {
       celdaDestino: celdaDestino.codigo
     };
   }
+  // ====================================================================
+  // ITERACIÓN 3: MÉTODOS PARA GESTIÓN DE PAGOS Y CONTROL FINANCIERO
+  // ====================================================================
+  createPago({ numero_recibo, tipo_pago, registro_estadia_id = null, mensualidad_id = null, subtotal, iva = 0, total, metodo_pago, monto_recibido, cambio_devuelto = 0, usuario_cajero_id = 1 }) {
+    let recibo = numero_recibo;
+    if (!recibo) {
+      const now = new Date();
+      const ymd = now.toISOString().slice(0, 10).replace(/-/g, '');
+      const countToday = db.prepare(`SELECT COUNT(*) as count FROM pagos WHERE date(fecha_hora) = date('now', 'localtime')`).get().count + 1;
+      recibo = `REC-${ymd}-${String(countToday).padStart(4, '0')}`;
+    }
+
+    // Normalizar método de pago al enum soportado
+    let metodoNormalizado = metodo_pago || 'EFECTIVO';
+    if (metodoNormalizado === 'TARJETA') metodoNormalizado = 'TARJETA_DEBITO';
+    if (metodoNormalizado === 'NEQUI' || metodoNormalizado === 'DAVIPLATA') metodoNormalizado = 'TRANSFERENCIA';
+
+    const stmt = db.prepare(`
+      INSERT INTO pagos (
+        numero_recibo, tipo_pago, registro_estadia_id, mensualidad_id,
+        subtotal, iva, total, metodo_pago, monto_recibido, cambio_devuelto,
+        estado, usuario_cajero_id, fecha_hora
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'COMPLETADO', ?, datetime('now', 'localtime'))
+    `);
+    
+    const info = stmt.run(
+      recibo,
+      tipo_pago,
+      registro_estadia_id,
+      mensualidad_id,
+      subtotal,
+      iva,
+      total,
+      metodoNormalizado,
+      monto_recibido,
+      cambio_devuelto,
+      usuario_cajero_id
+    );
+
+    return {
+      pagoId: info.lastInsertRowid,
+      numero_recibo: recibo
+    };
+  }
+
+  getAllPagos({ limit = 50 } = {}) {
+    const stmt = db.prepare(`
+      SELECT p.*, 
+             u.nombre || ' ' || u.apellido AS cajero_nombre,
+             re.ticket_codigo, v.placa, tv.nombre AS tipo_vehiculo,
+             c.nombres || ' ' || c.apellidos AS titular_mensualidad
+      FROM pagos p
+      JOIN usuarios u ON p.usuario_cajero_id = u.id
+      LEFT JOIN registros_estadia re ON p.registro_estadia_id = re.id
+      LEFT JOIN vehiculos v ON re.vehiculo_id = v.id
+      LEFT JOIN tipos_vehiculo tv ON v.tipo_vehiculo_id = tv.id
+      LEFT JOIN mensualidades m ON p.mensualidad_id = m.id
+      LEFT JOIN clientes c ON m.cliente_id = c.id
+      ORDER BY p.fecha_hora DESC
+      LIMIT ?
+    `);
+    return stmt.all(limit);
+  }
+
+  findPagoById(id) {
+    const stmt = db.prepare(`
+      SELECT p.*, 
+             u.nombre || ' ' || u.apellido AS cajero_nombre,
+             re.ticket_codigo, re.fecha_hora_entrada, re.fecha_hora_salida, re.total_minutos,
+             v.placa, tv.nombre AS tipo_vehiculo,
+             c.documento AS cliente_documento, c.nombres || ' ' || c.apellidos AS cliente_nombre, c.telefono AS cliente_telefono
+      FROM pagos p
+      JOIN usuarios u ON p.usuario_cajero_id = u.id
+      LEFT JOIN registros_estadia re ON p.registro_estadia_id = re.id
+      LEFT JOIN vehiculos v ON re.vehiculo_id = v.id
+      LEFT JOIN tipos_vehiculo tv ON v.tipo_vehiculo_id = tv.id
+      LEFT JOIN mensualidades m ON p.mensualidad_id = m.id
+      LEFT JOIN clientes c ON m.cliente_id = c.id
+      WHERE p.id = ?
+    `);
+    return stmt.get(id);
+  }
+
+  findPagoByRecibo(numeroRecibo) {
+    const stmt = db.prepare(`
+      SELECT p.*, 
+             u.nombre || ' ' || u.apellido AS cajero_nombre,
+             re.ticket_codigo, re.fecha_hora_entrada, re.fecha_hora_salida, re.total_minutos,
+             v.placa, tv.nombre AS tipo_vehiculo,
+             c.documento AS cliente_documento, c.nombres || ' ' || c.apellidos AS cliente_nombre
+      FROM pagos p
+      JOIN usuarios u ON p.usuario_cajero_id = u.id
+      LEFT JOIN registros_estadia re ON p.registro_estadia_id = re.id
+      LEFT JOIN vehiculos v ON re.vehiculo_id = v.id
+      LEFT JOIN tipos_vehiculo tv ON v.tipo_vehiculo_id = tv.id
+      LEFT JOIN mensualidades m ON p.mensualidad_id = m.id
+      LEFT JOIN clientes c ON m.cliente_id = c.id
+      WHERE UPPER(p.numero_recibo) = UPPER(?)
+    `);
+    return stmt.get(numeroRecibo);
+  }
+
+  getResumenCajaHoy() {
+    const stats = db.prepare(`
+      SELECT 
+        COALESCE(SUM(CASE WHEN metodo_pago = 'EFECTIVO' THEN total ELSE 0 END), 0) AS total_efectivo,
+        COALESCE(SUM(CASE WHEN metodo_pago = 'TARJETA' THEN total ELSE 0 END), 0) AS total_tarjeta,
+        COALESCE(SUM(CASE WHEN metodo_pago = 'TRANSFERENCIA' THEN total ELSE 0 END), 0) AS total_transferencia,
+        COALESCE(SUM(total), 0) AS total_general,
+        COUNT(*) AS cantidad_transacciones
+      FROM pagos
+      WHERE date(fecha_hora) = date('now', 'localtime') AND estado = 'COMPLETADO'
+    `).get();
+
+    return stats;
+  }
+
+  getCierresCaja() {
+    const stmt = db.prepare(`
+      SELECT c.*, u.nombre || ' ' || u.apellido AS cajero_nombre
+      FROM cierres_caja c
+      JOIN usuarios u ON c.usuario_id = u.id
+      ORDER BY c.fecha_cierre DESC
+      LIMIT 20
+    `);
+    return stmt.all();
+  }
+
+  generarCierreCaja({ usuario_id = 1, observaciones = '' }) {
+    const resumen = this.getResumenCajaHoy();
+    const now = new Date();
+    const ymd = now.toISOString().slice(0, 10).replace(/-/g, '');
+    const count = db.prepare(`SELECT COUNT(*) as count FROM cierres_caja`).get().count + 1;
+    const codigoCierre = `CIE-${ymd}-${String(count).padStart(2, '0')}`;
+
+    const stmt = db.prepare(`
+      INSERT INTO cierres_caja (
+        codigo_cierre, usuario_id, fecha_inicio, fecha_cierre,
+        total_efectivo, total_tarjeta, total_transferencia, total_general,
+        cantidad_transacciones, observaciones
+      ) VALUES (
+        ?, ?, datetime('now', 'localtime', '-8 hours'), datetime('now', 'localtime'),
+        ?, ?, ?, ?,
+        ?, ?
+      )
+    `);
+
+    stmt.run(
+      codigoCierre,
+      usuario_id,
+      resumen.total_efectivo,
+      resumen.total_tarjeta,
+      resumen.total_transferencia,
+      resumen.total_general,
+      resumen.cantidad_transacciones,
+      observaciones || 'Cierre de turno diario sin inconsistencias'
+    );
+
+    return {
+      codigo_cierre: codigoCierre,
+      ...resumen
+    };
+  }
+
+  renovarMensualidad({ mensualidad_id, meses = 1, metodo_pago = 'EFECTIVO', monto_recibido = null, usuario_cajero_id = 1 }) {
+    const mensualidad = db.prepare(`
+      SELECT m.*, c.nombres, c.apellidos, v.placa
+      FROM mensualidades m
+      JOIN clientes c ON m.cliente_id = c.id
+      JOIN vehiculos v ON m.vehiculo_id = v.id
+      WHERE m.id = ?
+    `).get(mensualidad_id);
+
+    if (!mensualidad) {
+      throw new Error('No se encontró el contrato de mensualidad especificado');
+    }
+
+    const valorUnitario = Number(mensualidad.valor_mensualidad);
+    const totalPagar = valorUnitario * meses;
+    const monto = monto_recibido !== null ? Number(monto_recibido) : totalPagar;
+
+    if (monto < totalPagar) {
+      throw new Error(`Monto recibido insuficiente ($${monto}). El total de renovación es $${totalPagar}`);
+    }
+
+    const cambio = Math.max(0, monto - totalPagar);
+    const subtotal = Math.round((totalPagar / 1.19) * 100) / 100;
+    const iva = Math.round((totalPagar - subtotal) * 100) / 100;
+
+    // 1. Extender fecha fin
+    const fechaFinActual = new Date(mensualidad.fecha_fin);
+    fechaFinActual.setMonth(fechaFinActual.getMonth() + meses);
+    const nuevaFechaFin = fechaFinActual.toISOString().slice(0, 10);
+
+    db.prepare(`
+      UPDATE mensualidades 
+      SET fecha_fin = ?, estado = 'ACTIVA'
+      WHERE id = ?
+    `).run(nuevaFechaFin, mensualidad_id);
+
+    // 2. Registrar pago
+    const pagoInfo = this.createPago({
+      tipo_pago: 'MENSUALIDAD',
+      mensualidad_id,
+      subtotal,
+      iva,
+      total: totalPagar,
+      metodo_pago,
+      monto_recibido: monto,
+      cambio_devuelto: cambio,
+      usuario_cajero_id
+    });
+
+    return {
+      success: true,
+      numero_recibo: pagoInfo.numero_recibo,
+      cliente: `${mensualidad.nombres} ${mensualidad.apellidos}`,
+      placa: mensualidad.placa,
+      mesesRenovados: meses,
+      nuevaFechaFin,
+      totalPagado: totalPagar,
+      metodoPago: metodo_pago,
+      cambio
+    };
+  }
 }
 
 module.exports = new ParqueaderoRepository();
