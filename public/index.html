@@ -57,6 +57,10 @@
           <span class="nav-icon">👤</span>
           <span>Gestión Usuarios</span>
         </button>
+        <button class="nav-btn" data-tab="pagos">
+          <span class="nav-icon">💳</span>
+          <span>Gestión de Pagos</span>
+        </button>
       </nav>
 
       <div class="operator-card">
@@ -769,6 +773,124 @@
           </div>
         </section>
 
+        <!-- SECCIÓN 8: GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA (ITERACIÓN 3) -->
+        <section id="tab-pagos" class="tab-pane">
+          <!-- METRICAS DE RECAUDO EN VIVO -->
+          <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">💵 Efectivo en Caja</span>
+                <span class="metric-badge positive">Hoy</span>
+              </div>
+              <div class="metric-value" id="caja-efectivo">$0</div>
+              <div class="metric-footer">Liquidaciones en efectivo</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">💳 Tarjetas Débito / Crédito</span>
+                <span class="metric-badge positive">Hoy</span>
+              </div>
+              <div class="metric-value" id="caja-tarjeta">$0</div>
+              <div class="metric-footer">Pagos electrónicos con datáfono</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">📱 Nequi / Transferencias</span>
+                <span class="metric-badge positive">Hoy</span>
+              </div>
+              <div class="metric-value" id="caja-transferencia">$0</div>
+              <div class="metric-footer">Pagos QR y transferencias</div>
+            </div>
+
+            <div class="metric-card" style="border-left: 3px solid var(--secondary);">
+              <div class="metric-header">
+                <span class="metric-title" style="color: var(--secondary);">💰 Total Recaudado</span>
+                <span class="metric-badge gold" id="caja-transacciones-badge">0 transacciones</span>
+              </div>
+              <div class="metric-value" id="caja-total-general" style="color: var(--secondary);">$0</div>
+              <div class="metric-footer">Total consolidado turno activo</div>
+            </div>
+          </div>
+
+          <!-- BOTONES DE ACCION RÁPIDA -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+            <div style="display: flex; gap: 10px;">
+              <button class="btn btn-primary" onclick="app.abrirModalRenovarMensualidad()">
+                📅 Cobrar / Renovar Mensualidad
+              </button>
+            </div>
+            <button class="btn btn-secondary" style="border-color: var(--secondary); color: var(--secondary);" onclick="app.abrirModalCierreCaja()">
+              🔒 Realizar Cierre / Arqueo de Turno
+            </button>
+          </div>
+
+          <!-- TABLA DE HISTORIAL DE PAGOS Y RECIBOS -->
+          <div class="card table-card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div>
+                <h3>🧾 Historial de Pagos y Comprobantes de Caja</h3>
+                <p>Auditoría de transacciones, liquidaciones y recibos emitidos</p>
+              </div>
+              <div>
+                <input type="text" id="filtro-pagos" class="search-input" placeholder="🔍 Filtrar por recibo, placa o cajero..." oninput="app.filtrarPagos(this.value)">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>N° Recibo</th>
+                    <th>Fecha / Hora</th>
+                    <th>Concepto</th>
+                    <th>Placa / Ticket</th>
+                    <th>Método</th>
+                    <th>Subtotal (Base)</th>
+                    <th>IVA (19%)</th>
+                    <th>Total Pagado</th>
+                    <th>Cajero</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pagos">
+                  <!-- Se llena dinámicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- HISTORIAL DE CIERRES DE CAJA -->
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>📊 Historial de Cierres de Turno (Arqueos)</h3>
+                <p>Registros consolidados de fin de turno con balance discriminado</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código Cierre</th>
+                    <th>Fecha / Hora Cierre</th>
+                    <th>Efectivo</th>
+                    <th>Tarjeta</th>
+                    <th>Transferencia</th>
+                    <th>Total Consolidado</th>
+                    <th>Transacciones</th>
+                    <th>Cajero Responsable</th>
+                    <th>Observaciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-cierres">
+                  <!-- Se llena dinámicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
   </div>
@@ -1015,6 +1137,185 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="app.cerrarModal('modal-reasignar-celda')">Cancelar</button>
           <button type="submit" class="btn btn-primary">Confirmar Reasignación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPROBANTE DE PAGO Y FACTURA ELECTRÓNICA (ITERACIÓN 3) -->
+  <div class="modal-overlay hidden" id="modal-factura-pago">
+    <div class="modal-content ticket-modal">
+      <div class="thermal-ticket" id="thermal-factura-content">
+        <div class="ticket-center">
+          <h2 class="ticket-brand">PARQUEADERO AUTOS COLOMBIA</h2>
+          <p class="ticket-sub">NIT: 900.852.147-3 • Régimen Común</p>
+          <p class="ticket-sub">Cra 45 # 50-20, Medellín - Colombia</p>
+          <p class="ticket-sub">Tel: (604) 444-8900</p>
+          <div class="ticket-divider">================================</div>
+          <h3 class="ticket-title" id="fac-titulo">COMPROBANTE DE PAGO / FACTURA</h3>
+          <p class="ticket-number" id="fac-numero">REC-00000000-0000</p>
+        </div>
+
+        <div class="ticket-body">
+          <div class="tck-row">
+            <span>FECHA / HORA:</span>
+            <strong id="fac-fecha">---</strong>
+          </div>
+          <div class="tck-row">
+            <span>CONCEPTO:</span>
+            <strong id="fac-concepto">---</strong>
+          </div>
+          <div class="tck-row" id="fac-row-placa">
+            <span>PLACA VEHÍCULO:</span>
+            <strong id="fac-placa">---</strong>
+          </div>
+          <div class="tck-row" id="fac-row-ticket">
+            <span>TICKET ASOCIADO:</span>
+            <strong id="fac-ticket">---</strong>
+          </div>
+          <div class="tck-row" id="fac-row-tiempo">
+            <span>TIEMPO ESTADÍA:</span>
+            <strong id="fac-tiempo">---</strong>
+          </div>
+          <div class="tck-row">
+            <span>MÉTODO DE PAGO:</span>
+            <strong id="fac-metodo">EFECTIVO</strong>
+          </div>
+          <div class="tck-row">
+            <span>CAJERO / OPERADOR:</span>
+            <span id="fac-cajero">---</span>
+          </div>
+
+          <div class="ticket-divider">--------------------------------</div>
+          <div class="tck-row">
+            <span>SUBTOTAL (Base):</span>
+            <span id="fac-subtotal">$0</span>
+          </div>
+          <div class="tck-row">
+            <span>IVA (19% Discrim.):</span>
+            <span id="fac-iva">$0</span>
+          </div>
+          <div class="tck-row" style="font-size: 1.15rem; font-weight: 800; color: #000; margin-top: 6px;">
+            <span>TOTAL PAGADO:</span>
+            <span id="fac-total">$0</span>
+          </div>
+          <div class="ticket-divider">--------------------------------</div>
+          <div class="tck-row">
+            <span>MONTO RECIBIDO:</span>
+            <span id="fac-recibido">$0</span>
+          </div>
+          <div class="tck-row">
+            <span>CAMBIO / VUELTAS:</span>
+            <strong id="fac-cambio">$0</strong>
+          </div>
+
+          <div class="ticket-center" style="margin-top: 15px;">
+            <p style="font-size: 0.72rem; color: #475569;">¡Gracias por su confianza en Autos Colombia!</p>
+            <p style="font-size: 0.68rem; color: #64748b;">Sistema de Facturación Certificado - Iteración 3</p>
+          </div>
+        </div>
+
+        <div class="ticket-actions no-print">
+          <button class="btn btn-secondary" onclick="app.cerrarModal('modal-factura-pago')">Cerrar</button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir Factura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CIERRE Y ARQUEO DE CAJA (ITERACIÓN 3) -->
+  <div class="modal-overlay hidden" id="modal-cierre-caja">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔒 Cierre de Caja y Arqueo de Turno</h3>
+        <button class="close-btn" onclick="app.cerrarModal('modal-cierre-caja')">&times;</button>
+      </div>
+      <form id="form-cierre-caja" onsubmit="app.ejecutarCierreCaja(event)">
+        <div class="card" style="background: rgba(15, 23, 42, 0.6); padding: 16px; margin-bottom: 16px;">
+          <h4 style="color: var(--secondary); margin-bottom: 10px;">Resumen Consolidado del Turno Actual:</h4>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span>Efectivo en caja:</span>
+            <strong id="modal-cierre-efectivo" style="color: #4ade80;">$0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span>Ventas con Tarjeta:</span>
+            <strong id="modal-cierre-tarjeta" style="color: #60a5fa;">$0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span>Transferencias (Nequi):</span>
+            <strong id="modal-cierre-transferencia" style="color: #c084fc;">$0</strong>
+          </div>
+          <hr style="border: 0; border-top: 1px solid #334155; margin: 8px 0;">
+          <div style="display: flex; justify-content: space-between; font-size: 1.1rem;">
+            <span><strong>Gran Total Recaudado:</strong></span>
+            <strong id="modal-cierre-total" style="color: var(--secondary);">$0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Observaciones de Cierre / Novedades de Cuadre</label>
+          <textarea id="cierre-obs" rows="2" placeholder="Ej: Arqueo conforme, sin faltantes en efectivo..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.cerrarModal('modal-cierre-caja')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="background: var(--secondary); color: #000;">Confirmar y Cerrar Caja</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RENOVAR / COBRAR MENSUALIDAD (ITERACIÓN 3) -->
+  <div class="modal-overlay hidden" id="modal-renovar-mensualidad">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📅 Cobro / Renovación de Mensualidad</h3>
+        <button class="close-btn" onclick="app.cerrarModal('modal-renovar-mensualidad')">&times;</button>
+      </div>
+      <form id="form-renovar-mensualidad" onsubmit="app.ejecutarPagoMensualidad(event)">
+        <div class="form-group">
+          <label>Cliente Abonado <span class="required">*</span></label>
+          <select id="pago-mens-id" required onchange="app.calcularTotalRenovacion()">
+            <option value="">Seleccione abonado...</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cantidad de Meses a Pagar <span class="required">*</span></label>
+            <select id="pago-mens-meses" required onchange="app.calcularTotalRenovacion()">
+              <option value="1">1 Mes</option>
+              <option value="2">2 Meses</option>
+              <option value="3">3 Meses (Trimestre)</option>
+              <option value="6">6 Meses (Semestre)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Método de Pago <span class="required">*</span></label>
+            <select id="pago-mens-metodo" required>
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TARJETA_DEBITO">Tarjeta Débito</option>
+              <option value="TARJETA_CREDITO">Tarjeta Crédito</option>
+              <option value="TRANSFERENCIA">Transferencia / Nequi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="background: rgba(15, 23, 42, 0.6); padding: 14px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 1.05rem;">
+            <span>Total a Cobrar:</span>
+            <strong id="pago-mens-total" style="color: var(--secondary); font-size: 1.25rem;">$0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Monto Recibido</label>
+          <input type="number" id="pago-mens-monto" placeholder="Ingrese valor recibido en efectivo">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.cerrarModal('modal-renovar-mensualidad')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Pago y Facturar</button>
         </div>
       </form>
     </div>
