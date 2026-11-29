@@ -219,6 +219,78 @@ class ParqueaderoController {
       res.end(JSON.stringify({ success: false, error: err.message }));
     }
   }
+
+  // ====================================================================
+  // ITERACIÓN 3: CONTROLADORES PARA GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA
+  // ====================================================================
+  getPagos(req, res, query) {
+    try {
+      const limit = query && query.limit ? query.limit : 50;
+      const pagos = service.getHistorialPagos({ limit });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, data: pagos }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
+
+  getPagoDetalle(req, res, query) {
+    try {
+      const criterio = query && (query.id || query.recibo);
+      const pago = service.getFacturaRecibo(criterio);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, data: pago }));
+    } catch (err) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
+
+  procesarPago(req, res, body) {
+    try {
+      const result = service.procesarPagoEstadia(body);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
+
+  procesarPagoMensualidad(req, res, body) {
+    try {
+      const result = service.procesarPagoMensualidad(body);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
+
+  getResumenCaja(req, res) {
+    try {
+      const resumen = service.getResumenCajaActual();
+      const cierres = service.getCierresCaja();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, resumen, cierres }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
+
+  cerrarCaja(req, res, body) {
+    try {
+      const result = service.cerrarCajaTurno(body || {});
+      res.writeHead(201, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, data: result, mensaje: 'Cierre de caja registrado exitosamente' }));
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+  }
 }
 
 module.exports = new ParqueaderoController();
