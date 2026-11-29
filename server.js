@@ -123,6 +123,26 @@ const server = http.createServer((req, res) => {
         return controller.reasignarCelda(req, res, parsedBody);
       }
 
+      // RUTAS ITERACIÓN 3: GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA
+      if (pathname === '/api/pagos' && req.method === 'GET') {
+        return controller.getPagos(req, res, query);
+      }
+      if (pathname === '/api/pagos/factura' && req.method === 'GET') {
+        return controller.getPagoDetalle(req, res, query);
+      }
+      if (pathname === '/api/pagos/procesar' && req.method === 'POST') {
+        return controller.procesarPago(req, res, parsedBody);
+      }
+      if (pathname === '/api/pagos/mensualidad' && req.method === 'POST') {
+        return controller.procesarPagoMensualidad(req, res, parsedBody);
+      }
+      if (pathname === '/api/pagos/cierre-caja' && req.method === 'GET') {
+        return controller.getResumenCaja(req, res);
+      }
+      if (pathname === '/api/pagos/cierre-caja' && req.method === 'POST') {
+        return controller.cerrarCaja(req, res, parsedBody);
+      }
+
       // 404 para API no encontrada
       res.writeHead(404, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: 'Ruta de API no encontrada' }));
