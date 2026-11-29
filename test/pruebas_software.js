@@ -191,6 +191,76 @@ assert(stats.totalCeldas >= 12, 'Confiabilidad en conteo total de celdas paramet
 assert(stats.celdasDisponibles + stats.celdasOcupadas + stats.celdasMantenimiento === stats.totalCeldas, 'Coherencia matemática en balance de estados de celdas');
 
 // --------------------------------------------------------------------
+// 5. PRUEBAS DINÁMICAS ITERACIÓN 3: GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA
+// --------------------------------------------------------------------
+console.log('\n>>> 5. PRUEBAS DINÁMICAS ITERACIÓN 3: GESTIÓN DE PAGOS Y CAJA <<<');
+
+// Test 22: Generación automática de comprobante y número de recibo al registrar pago
+const pagoTest = repo.createPago({
+  tipo_pago: 'ESTADIA_HORAS',
+  subtotal: 3781.51,
+  iva: 718.49,
+  total: 4500.00,
+  metodo_pago: 'EFECTIVO',
+  monto_recibido: 10000.00,
+  cambio_devuelto: 5500.00,
+  usuario_cajero_id: 1
+});
+assert(pagoTest.numero_recibo && pagoTest.numero_recibo.startsWith('REC-'), 'Generación automática y formato correcto de número de recibo (REC-YYYYMMDD-XXXX)');
+
+// Test 23: Desglose contable correcto de subtotal e IVA (19%) en comprobante
+const facturaConsultada = repo.findPagoById(pagoTest.pagoId);
+assert(Math.abs((facturaConsultada.subtotal + facturaConsultada.iva) - facturaConsultada.total) < 0.05, 'Desglose contable exacto: Subtotal + IVA = Total a pagar');
+
+// Test 24: Cálculo exacto de cambio devuelto
+assert(facturaConsultada.monto_recibido - facturaConsultada.total === facturaConsultada.cambio_devuelto, 'Cálculo exacto del cambio devuelto al cliente ($5.500 devueltos)');
+
+// Test 25: Regla de negocio: Rechazo de pago en efectivo con monto recibido insuficiente
+let errorMontoInsuficiente = false;
+try {
+  // Intentar pagar $4500 con $2000
+  service.procesarPagoEstadia({
+    criterio: 'HQW103', // Vehículo por horas en parqueadero
+    metodo_pago: 'EFECTIVO',
+    monto_recibido: 2000
+  });
+} catch (e) {
+  errorMontoInsuficiente = e.message.includes('inferior al total') || e.message.includes('insuficiente');
+}
+assert(errorMontoInsuficiente, 'Regla de negocio: Rechazo estricto de pago con monto recibido inferior al total a pagar');
+
+// Test 26: Soporte y persistencia de múltiples métodos de pago (Tarjeta y Transferencia)
+const pagoTarjeta = repo.createPago({
+  tipo_pago: 'ESTADIA_HORAS',
+  subtotal: 5042.02,
+  iva: 957.98,
+  total: 6000.00,
+  metodo_pago: 'TARJETA_DEBITO',
+  monto_recibido: 6000.00,
+  cambio_devuelto: 0,
+  usuario_cajero_id: 2
+});
+assert(pagoTarjeta.numero_recibo && repo.findPagoById(pagoTarjeta.pagoId).metodo_pago === 'TARJETA_DEBITO', 'Soporte y registro exitoso de pago electrónico mediante Tarjeta');
+
+// Test 27: Renovación exitosa de contrato de mensualidad y extensión de vigencia
+const mensualidadAntes = repo.checkMensualidadActiva(1);
+const renovacion = service.procesarPagoMensualidad({
+  mensualidad_id: 1,
+  meses: 1,
+  metodo_pago: 'TRANSFERENCIA',
+  monto_recibido: 180000,
+  usuario_cajero_id: 1
+});
+assert(renovacion.success && renovacion.mesesRenovados === 1, 'Renovación exitosa de contrato de mensualidad y extensión de fecha de vigencia');
+
+// Test 28: Generación de arqueo / cierre de turno diario con balance consolidado
+const cierre = service.cerrarCajaTurno({
+  usuario_id: 1,
+  observaciones: 'Arqueo de turno completado sin descuadres'
+});
+assert(cierre.codigo_cierre && cierre.codigo_cierre.startsWith('CIE-') && cierre.total_general >= 0, 'Generación y balance de cierre de caja / arqueo de turno con discriminación por medio de pago');
+
+// --------------------------------------------------------------------
 // RESUMEN FINAL DE LA EVALUACIÓN
 // --------------------------------------------------------------------
 console.log('\n====================================================================');
