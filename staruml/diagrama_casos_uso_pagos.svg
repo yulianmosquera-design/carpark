@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 740" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .system-box { fill: #1e293b; stroke: #eab308; stroke-width: 2.5; rx: 12; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+      .system-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #facc15; }
+      .system-subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .actor-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+      .usecase-ellipse { fill: #2e1065; stroke: #a855f7; stroke-width: 2; rx: 110; ry: 24; }
+      .usecase-ellipse-gold { fill: #422006; stroke: #eab308; stroke-width: 2; rx: 115; ry: 24; }
+      .usecase-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .link-line { stroke: #94a3b8; stroke-width: 1.6; }
+      .dashed-line-gold { stroke: #eab308; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      .dashed-line-pink { stroke: #ec4899; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      .relation-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #facc15; font-weight: 600; text-anchor: middle; }
+      .relation-label-pink { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #f472b6; font-weight: 600; text-anchor: middle; }
+      .section-badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #facc15; }
+    </style>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#eab308" />
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ec4899" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" class="bg" />
+
+  <!-- Límite del Sistema -->
+  <rect x="230" y="30" width="590" height="680" class="system-box" />
+  <text x="525" y="62" text-anchor="middle" class="system-title">Sistema Parqueadero Autos Colombia - Iteración 3</text>
+  <text x="525" y="80" text-anchor="middle" class="system-subtitle">Casos de Uso: Gestión de Pagos, Facturación y Control de Caja (StarUML - UML 2.2)</text>
+
+  <!-- SECTOR CAJA Y PAGOS -->
+  <rect x="245" y="95" width="560" height="595" fill="#0f172a" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="6,4" rx="8" />
+  <text x="260" y="118" class="section-badge">MÓDULO DE PAGOS, FACTURACIÓN ELECTRÓNICA Y ARQUEO (CU-PAG)</text>
+
+  <!-- ACTORES -->
+  <!-- 1. Cajero / Operador (Izquierda Arriba) -->
+  <g transform="translate(100, 230)">
+    <circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#0284c7" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#0284c7" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Cajero / Operador</text>
+    <text x="0" y="127" class="actor-text">de Parqueadero</text>
+  </g>
+
+  <!-- 2. Cliente / Conductor (Izquierda Abajo) -->
+  <g transform="translate(100, 520)">
+    <circle cx="0" cy="0" r="16" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#16a34a" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#16a34a" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Cliente / Conductor</text>
+    <text x="0" y="127" class="actor-text">(Turno o Abonado)</text>
+  </g>
+
+  <!-- 3. Administrador del Sistema (Derecha) -->
+  <g transform="translate(945, 360)">
+    <circle cx="0" cy="0" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" />
+    <line x1="0" y1="16" x2="0" y2="52" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="-22" y1="30" x2="22" y2="30" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="-18" y2="92" stroke="#ca8a04" stroke-width="2.5" />
+    <line x1="0" y1="52" x2="18" y2="92" stroke="#ca8a04" stroke-width="2.5" />
+    <text x="0" y="112" class="actor-text">Administrador</text>
+    <text x="0" y="127" class="actor-text">del Sistema</text>
+  </g>
+
+  <!-- CASOS DE USO DENTRO DEL SISTEMA -->
+  <!-- CU-PAG-01: Liquidar y Cobrar Estadía -->
+  <g transform="translate(390, 160)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-01: Liquidar y Cobrar Estadía Horas</text>
+  </g>
+
+  <!-- CU-PAG-02: Renovar Mensualidad -->
+  <g transform="translate(390, 240)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-02: Cobrar y Renovar Mensualidad</text>
+  </g>
+
+  <!-- CU-PAG-03: Seleccionar Medio de Pago -->
+  <g transform="translate(680, 200)">
+    <ellipse cx="0" cy="0" rx="105" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-03: Seleccionar Medio de Pago</text>
+  </g>
+
+  <!-- CU-PAG-04: Calcular Vueltas e IVA -->
+  <g transform="translate(680, 280)">
+    <ellipse cx="0" cy="0" rx="105" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-04: Desglosar IVA (19%) y Cambio</text>
+  </g>
+
+  <!-- CU-PAG-05: Expedir Factura / Recibo -->
+  <g transform="translate(390, 360)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-05: Expedir Factura Electrónica/Recibo</text>
+  </g>
+
+  <!-- CU-PAG-06: Cierre y Arqueo de Caja -->
+  <g transform="translate(390, 480)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-06: Realizar Cierre / Arqueo de Turno</text>
+  </g>
+
+  <!-- CU-PAG-07: Consultar Historial y Reportes de Caja -->
+  <g transform="translate(680, 480)">
+    <ellipse cx="0" cy="0" rx="110" ry="22" class="usecase-ellipse-gold" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-07: Auditar Reportes y Flujo de Caja</text>
+  </g>
+
+  <!-- CU-PAG-08: Anular Comprobante / Devolución -->
+  <g transform="translate(390, 600)">
+    <ellipse cx="0" cy="0" rx="115" ry="22" class="usecase-ellipse" />
+    <text x="0" y="4" class="usecase-text">CU-PAG-08: Gestionar Anulación o Ajuste</text>
+  </g>
+
+  <!-- LÍNEAS DE ASOCIACIÓN -->
+  <!-- Cajero con CU-PAG-01, 02, 05, 06 -->
+  <line x1="130" y1="240" x2="280" y2="165" class="link-line" />
+  <line x1="130" y1="250" x2="275" y2="240" class="link-line" />
+  <line x1="130" y1="265" x2="280" y2="355" class="link-line" />
+  <line x1="130" y1="280" x2="280" y2="475" class="link-line" />
+
+  <!-- Cliente con CU-PAG-01, 02, 05 -->
+  <line x1="130" y1="500" x2="295" y2="255" class="link-line" />
+  <line x1="130" y1="480" x2="290" y2="365" class="link-line" />
+
+  <!-- Admin con CU-PAG-06, 07, 08 -->
+  <line x1="910" y1="370" x2="790" y2="475" class="link-line" />
+  <line x1="910" y1="360" x2="505" y2="480" class="link-line" />
+  <line x1="910" y1="390" x2="505" y2="600" class="link-line" />
+
+  <!-- RELACIONES INCLUDE / EXTEND -->
+  <!-- CU-01 -> CU-03 Include -->
+  <line x1="495" y1="175" x2="590" y2="190" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="545" y="180" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-02 -> CU-03 Include -->
+  <line x1="495" y1="230" x2="585" y2="210" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="540" y="215" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-01 -> CU-05 Include -->
+  <line x1="390" y1="182" x2="390" y2="338" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="430" y="260" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-03 -> CU-04 Include -->
+  <line x1="680" y1="222" x2="680" y2="258" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="720" y="244" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-06 -> CU-07 Include -->
+  <line x1="505" y1="480" x2="570" y2="480" class="dashed-line-pink" marker-end="url(#arrow-pink)" />
+  <text x="538" y="473" class="relation-label-pink">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-08 -> CU-05 Extend -->
+  <line x1="390" y1="578" x2="390" y2="382" class="dashed-line-gold" marker-end="url(#arrow-gold)" />
+  <text x="430" y="440" class="relation-label">&lt;&lt;extend&gt;&gt;</text>
+
+</svg>
