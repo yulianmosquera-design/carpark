@@ -135,6 +135,48 @@ CREATE TABLE IF NOT EXISTS novedades_vehiculo (
 );
 
 -- ====================================================================
+-- ITERACIÓN 3: GESTIÓN DE PAGOS Y CONTROL FINANCIERO
+-- ====================================================================
+
+-- 10. TABLA: PAGOS Y FACTURACIÓN ELECTRÓNICA SIMPLIFICADA
+CREATE TABLE IF NOT EXISTS pagos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    numero_recibo VARCHAR(30) NOT NULL UNIQUE, -- Ej: REC-20261101-001
+    tipo_pago VARCHAR(20) NOT NULL CHECK(tipo_pago IN ('ESTADIA_HORAS', 'MENSUALIDAD', 'PENALIZACION_TICKET', 'OTRO')),
+    registro_estadia_id INTEGER NULL,
+    mensualidad_id INTEGER NULL,
+    subtotal DECIMAL(10,2) NOT NULL,
+    iva DECIMAL(10,2) DEFAULT 0.00,
+    total DECIMAL(10,2) NOT NULL,
+    metodo_pago VARCHAR(30) NOT NULL CHECK(metodo_pago IN ('EFECTIVO', 'TARJETA', 'TRANSFERENCIA')),
+    monto_recibido DECIMAL(10,2) NOT NULL,
+    cambio_devuelto DECIMAL(10,2) DEFAULT 0.00,
+    estado VARCHAR(20) DEFAULT 'COMPLETADO' CHECK(estado IN ('COMPLETADO', 'ANULADO', 'DEVOLUCION')),
+    motivo_anulacion TEXT,
+    usuario_cajero_id INTEGER NOT NULL,
+    fecha_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (registro_estadia_id) REFERENCES registros_estadia(id) ON DELETE SET NULL,
+    FOREIGN KEY (mensualidad_id) REFERENCES mensualidades(id) ON DELETE SET NULL,
+    FOREIGN KEY (usuario_cajero_id) REFERENCES usuarios(id) ON DELETE RESTRICT
+);
+
+-- 11. TABLA: CIERRES DE CAJA Y ARQUEO DIARIO
+CREATE TABLE IF NOT EXISTS cierres_caja (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    codigo_cierre VARCHAR(30) NOT NULL UNIQUE, -- Ej: CIE-20261030-01
+    usuario_id INTEGER NOT NULL,
+    fecha_inicio DATETIME NOT NULL,
+    fecha_cierre DATETIME NOT NULL,
+    total_efectivo DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_tarjeta DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_transferencia DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_general DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    cantidad_transacciones INTEGER NOT NULL DEFAULT 0,
+    observaciones TEXT,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE RESTRICT
+);
+
+-- ====================================================================
 -- ÍNDICES PARA OPTIMIZACIÓN DE BÚSQUEDA Y RENDIMIENTO
 -- ====================================================================
 CREATE INDEX IF NOT EXISTS idx_vehiculos_placa ON vehiculos(placa);
@@ -142,6 +184,10 @@ CREATE INDEX IF NOT EXISTS idx_estadia_ticket ON registros_estadia(ticket_codigo
 CREATE INDEX IF NOT EXISTS idx_estadia_estado ON registros_estadia(estado_estadia);
 CREATE INDEX IF NOT EXISTS idx_celdas_estado ON celdas(estado);
 CREATE INDEX IF NOT EXISTS idx_mensualidades_vehiculo ON mensualidades(vehiculo_id, estado);
+CREATE INDEX IF NOT EXISTS idx_pagos_recibo ON pagos(numero_recibo);
+CREATE INDEX IF NOT EXISTS idx_pagos_fecha ON pagos(fecha_hora);
+CREATE INDEX IF NOT EXISTS idx_pagos_metodo ON pagos(metodo_pago);
+CREATE INDEX IF NOT EXISTS idx_cierres_caja ON cierres_caja(codigo_cierre);
 
 -- ====================================================================
 -- INSERCIÓN DE DATOS INICIALES (SEMILLA / SEED DATA)
@@ -208,3 +254,13 @@ INSERT OR IGNORE INTO registros_estadia (id, ticket_codigo, vehiculo_id, celda_i
 INSERT OR IGNORE INTO novedades_vehiculo (id, registro_estadia_id, vehiculo_id, tipo_novedad, descripcion, gravedad, ubicacion_dano, usuario_reporta_id) VALUES
 (1, 1, 1, 'RAYON', 'Rayón superficial de 10 cm en puerta trasera derecha preexistente', 'LEVE', 'Lateral Derecho', 2),
 (2, 3, 3, 'OBJETO_VALOR', 'Maletín negro visible en asiento trasero, cliente notificado y registrado', 'MEDIA', 'Interior / Asiento Trasero', 2);
+
+-- Pagos Iniciales (Semilla de Facturación)
+INSERT OR IGNORE INTO pagos (id, numero_recibo, registro_estadia_id, mensualidad_id, tipo_pago, subtotal, iva, total, metodo_pago, monto_recibido, cambio_devuelto, estado, usuario_cajero_id, fecha_hora) VALUES
+(1, 'REC-20261101-001', NULL, 1, 'MENSUALIDAD', 151260.50, 28739.50, 180000.00, 'TRANSFERENCIA', 180000.00, 0.00, 'COMPLETADO', 1, '2026-11-01 08:30:00'),
+(2, 'REC-20261101-002', NULL, 2, 'MENSUALIDAD', 79831.93, 15168.07, 95000.00, 'EFECTIVO', 100000.00, 5000.00, 'COMPLETADO', 2, '2026-11-01 09:15:00'),
+(3, 'REC-20261102-003', NULL, NULL, 'ESTADIA_HORAS', 7563.03, 1436.97, 9000.00, 'EFECTIVO', 10000.00, 1000.00, 'COMPLETADO', 2, '2026-11-02 14:20:00');
+
+-- Cierres de Caja de Prueba
+INSERT OR IGNORE INTO cierres_caja (id, codigo_cierre, usuario_id, fecha_inicio, fecha_cierre, total_efectivo, total_tarjeta, total_transferencia, total_general, cantidad_transacciones, observaciones) VALUES
+(1, 'CIE-20261030-01', 2, '2026-10-30 06:00:00', '2026-10-30 14:00:00', 45000.00, 95000.00, 180000.00, 320000.00, 2, 'Turno mañana cerrado sin novedades ni descuadres');
