@@ -172,9 +172,29 @@ class ParqueaderoService {
     // Liberar celda
     repo.updateCeldaEstado(estadia.celda_id, 'DISPONIBLE', null);
 
+    // Iteración 3: Generar comprobante formal en tabla pagos si hubo cobro
+    let numeroRecibo = null;
+    if (!liquidacion.esMensualidad && liquidacion.totalPagar > 0) {
+      const subtotal = Math.round((liquidacion.totalPagar / 1.19) * 100) / 100;
+      const iva = Math.round((liquidacion.totalPagar - subtotal) * 100) / 100;
+      const pagoCreado = repo.createPago({
+        tipo_pago: 'ESTADIA_HORAS',
+        registro_estadia_id: estadia.id,
+        subtotal,
+        iva,
+        total: liquidacion.totalPagar,
+        metodo_pago,
+        monto_recibido: liquidacion.totalPagar,
+        cambio_devuelto: 0,
+        usuario_cajero_id: 2
+      });
+      numeroRecibo = pagoCreado.numero_recibo;
+    }
+
     return {
       success: true,
       ticketCodigo: estadia.ticket_codigo,
+      numeroRecibo,
       placa: estadia.placa,
       celdaLiberada: estadia.celda_codigo,
       totalMinutos: liquidacion.totalMinutos,
@@ -333,6 +353,118 @@ class ParqueaderoService {
       success: true,
       mensaje: `Vehículo reasignado exitosamente de la celda ${result.celdaOrigen} a la celda ${result.celdaDestino}`
     };
+  }
+
+  // ====================================================================
+  // ITERACIÓN 3: SERVICIOS PARA GESTIÓN DE PAGOS, FACTURACIÓN Y CAJA
+  // ====================================================================
+  procesarPagoEstadia({ criterio, metodo_pago = 'EFECTIVO', monto_recibido = null, usuario_cajero_id = 1 }) {
+    if (!criterio) throw new Error('Debe proporcionar una placa o ticket válido');
+
+    const liquidacion = this.liquidarSalida(criterio);
+    const estadia = liquidacion.estadia;
+
+    if (liquidacion.esMensualidad) {
+      throw new Error(`El vehículo ${estadia.placa} cuenta con mensualidad activa exenta de cobro.`);
+    }
+
+    const totalPagar = liquidacion.totalPagar;
+    const monto = monto_recibido !== null ? Number(monto_recibido) : totalPagar;
+
+    if (metodo_pago === 'EFECTIVO' && monto < totalPagar) {
+      throw new Error(`Monto recibido ($${monto.toLocaleString('es-CO')}) es inferior al total a pagar ($${totalPagar.toLocaleString('es-CO')})`);
+    }
+
+    const cambioDevuelto = Math.max(0, monto - totalPagar);
+    const subtotal = Math.round((totalPagar / 1.19) * 100) / 100;
+    const iva = Math.round((totalPagar - subtotal) * 100) / 100;
+
+    // 1. Cerrar estadía en BD
+    repo.registrarSalida({
+      id: estadia.id,
+      minutos: liquidacion.totalMinutos,
+      subtotal,
+      descuento: 0,
+      total: totalPagar,
+      metodo_pago,
+      usuario_salida_id: usuario_cajero_id,
+      estado_pago: 'PAGADO'
+    });
+
+    // 2. Liberar celda
+    repo.updateCeldaEstado(estadia.celda_id, 'DISPONIBLE', null);
+
+    // 3. Crear comprobante de pago
+    const pago = repo.createPago({
+      tipo_pago: 'ESTADIA_HORAS',
+      registro_estadia_id: estadia.id,
+      subtotal,
+      iva,
+      total: totalPagar,
+      metodo_pago,
+      monto_recibido: monto,
+      cambio_devuelto: cambioDevuelto,
+      usuario_cajero_id
+    });
+
+    return {
+      success: true,
+      pagoId: pago.pagoId,
+      numeroRecibo: pago.numero_recibo,
+      ticketCodigo: estadia.ticket_codigo,
+      placa: estadia.placa,
+      tipoVehiculo: estadia.tipo_nombre,
+      celdaLiberada: estadia.celda_codigo,
+      fechaEntrada: estadia.fecha_hora_entrada,
+      fechaSalida: liquidacion.fechaHoraSalida,
+      totalMinutos: liquidacion.totalMinutos,
+      horasCobradas: liquidacion.horasACobrar,
+      tarifaHora: liquidacion.tarifaHora,
+      subtotal,
+      iva,
+      totalPagar,
+      metodoPago: metodo_pago,
+      montoRecibido: monto,
+      cambioDevuelto
+    };
+  }
+
+  procesarPagoMensualidad({ mensualidad_id, meses = 1, metodo_pago = 'EFECTIVO', monto_recibido = null, usuario_cajero_id = 1 }) {
+    if (!mensualidad_id) throw new Error('Debe especificar el ID de la mensualidad');
+    return repo.renovarMensualidad({
+      mensualidad_id: Number(mensualidad_id),
+      meses: Number(meses) || 1,
+      metodo_pago,
+      monto_recibido,
+      usuario_cajero_id: Number(usuario_cajero_id) || 1
+    });
+  }
+
+  getHistorialPagos({ limit = 50 } = {}) {
+    return repo.getAllPagos({ limit: Number(limit) || 50 });
+  }
+
+  getFacturaRecibo(criterio) {
+    if (!criterio) throw new Error('Debe proporcionar un ID o número de recibo');
+    if (!isNaN(criterio)) {
+      const p = repo.findPagoById(Number(criterio));
+      if (p) return p;
+    }
+    const pByRecibo = repo.findPagoByRecibo(criterio);
+    if (!pByRecibo) throw new Error(`No se encontró comprobante de pago con el criterio: ${criterio}`);
+    return pByRecibo;
+  }
+
+  getResumenCajaActual() {
+    return repo.getResumenCajaHoy();
+  }
+
+  getCierresCaja() {
+    return repo.getCierresCaja();
+  }
+
+  cerrarCajaTurno({ usuario_id = 1, observaciones = '' }) {
+    return repo.generarCierreCaja({ usuario_id: Number(usuario_id) || 1, observaciones });
   }
 }
 
